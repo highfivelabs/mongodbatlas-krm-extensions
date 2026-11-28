@@ -21,16 +21,21 @@ concurrency:
 
 jobs:
   krm:
-    uses: highfivelabs/krm-ci/.github/workflows/krm-ci.yml@be81e851d513167fd0dae655e8f15583131edd10 # v1.2.1
+    uses: highfivelabs/krm-ci/.github/workflows/krm-ci.yml@cedf3c291c910bbd7049e40878ffeab2541ce28e # v1.2.7
     permissions:
       contents: read
+      statuses: read
     with:
-      ci-ref: be81e851d513167fd0dae655e8f15583131edd10
+      ci-ref: cedf3c291c910bbd7049e40878ffeab2541ce28e
       setup-command: ""
+      lint-setup-command: ""
       check-command: "python3 -m venv \"${RUNNER_TEMP}/py\" && \"${RUNNER_TEMP}/py/bin/pip\" install -q pyyaml==6.0.3 && export PATH=\"${RUNNER_TEMP}/py/bin:${PATH}\" && RUNTIME=\"${PWD}/../krm-rest-runtime\" hack/ci.sh"
       e2e-command: ""
       free-disk: false
       timeout-minutes: 30
       sibling-repo: "krm-rest-runtime"
-      sibling-ref: "fad382d05df5a1b0a7c339f174ecd6a3abb06721"
+      sibling-ref: "22f47e6fcbc884902130c167015b22a5b4e6d654"
       licenses-packages: "./..."
+      govulncheck-packages: "./..."
+      test-shards: 1
+      trust-offload-status: true
