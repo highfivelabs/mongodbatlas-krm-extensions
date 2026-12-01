@@ -4,6 +4,7 @@
 package extensions
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -12,6 +13,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/highfivelabs/krm-rest-runtime/rest"
 )
 
 // tokenURL is where Atlas exchanges a service account's client credentials
@@ -26,9 +29,28 @@ type token struct {
 var (
 	tokensMu sync.Mutex
 	tokens   = map[string]token{} // by host + client ID
-	// tokenClient is replaceable in tests.
-	tokenClient = &http.Client{Timeout: 30 * time.Second}
+	// callVendor is Vendor, for atlasDo (set in init: Vendor's own
+	// initializer leads here).
+	callVendor *rest.Vendor
 )
+
+func init() { callVendor = Vendor }
+
+// atlasDo sends a call Atlas's own code makes beside the runtime's (a
+// token exchange, a sign-in, the org service account's delete) under the
+// manager's endpoint policy, as the runtime sends its own: the same hosts,
+// addresses and deadline.
+func atlasDo(req *http.Request) (*http.Response, error) {
+	p := rest.DefaultPolicy
+	if err := rest.CheckURL(callVendor, p, req.URL); err != nil {
+		return nil, err
+	}
+	c := rest.HTTPClient(callVendor, p)
+	if c.Timeout > 30*time.Second {
+		c.Timeout = 30 * time.Second
+	}
+	return c.Do(req)
+}
 
 // atlasAuth authenticates as an Atlas service account: it trades clientId
 // and clientSecret for a bearer token, and reuses the token until shortly
@@ -40,7 +62,7 @@ func atlasAuth(r *http.Request, c map[string]string) error {
 	tokensMu.Unlock()
 	if !ok || time.Now().After(t.expires) {
 		var err error
-		if t, err = fetchToken(r.URL, c["clientId"], c["clientSecret"]); err != nil {
+		if t, err = fetchToken(r.Context(), r.URL, c["clientId"], c["clientSecret"]); err != nil {
 			return err
 		}
 		tokensMu.Lock()
@@ -51,16 +73,16 @@ func atlasAuth(r *http.Request, c map[string]string) error {
 	return nil
 }
 
-func fetchToken(base *url.URL, id, secret string) (token, error) {
+func fetchToken(ctx context.Context, base *url.URL, id, secret string) (token, error) {
 	u := url.URL{Scheme: base.Scheme, Host: base.Host, Path: tokenPath}
-	req, err := http.NewRequest(http.MethodPost, u.String(), strings.NewReader("grant_type=client_credentials"))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, u.String(), strings.NewReader("grant_type=client_credentials"))
 	if err != nil {
 		return token{}, err
 	}
 	req.SetBasicAuth(id, secret)
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("Accept", "application/json")
-	resp, err := tokenClient.Do(req)
+	resp, err := atlasDo(req)
 	if err != nil {
 		return token{}, err
 	}
@@ -105,7 +127,7 @@ func appServicesAuth(r *http.Request, c map[string]string) error {
 	tokensMu.Unlock()
 	if !ok || time.Now().After(t.expires) {
 		var err error
-		if t, err = appServicesLogin(r.URL, c["publicKey"], c["privateKey"]); err != nil {
+		if t, err = appServicesLogin(r.Context(), r.URL, c["publicKey"], c["privateKey"]); err != nil {
 			return err
 		}
 		tokensMu.Lock()
@@ -116,16 +138,16 @@ func appServicesAuth(r *http.Request, c map[string]string) error {
 	return nil
 }
 
-func appServicesLogin(base *url.URL, publicKey, privateKey string) (token, error) {
+func appServicesLogin(ctx context.Context, base *url.URL, publicKey, privateKey string) (token, error) {
 	u := url.URL{Scheme: base.Scheme, Host: base.Host, Path: appServicesLoginPath}
 	body, _ := json.Marshal(map[string]string{"username": publicKey, "apiKey": privateKey})
-	req, err := http.NewRequest(http.MethodPost, u.String(), strings.NewReader(string(body)))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, u.String(), strings.NewReader(string(body)))
 	if err != nil {
 		return token{}, err
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
-	resp, err := tokenClient.Do(req)
+	resp, err := atlasDo(req)
 	if err != nil {
 		return token{}, err
 	}

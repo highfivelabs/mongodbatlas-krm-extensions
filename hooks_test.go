@@ -37,10 +37,10 @@ func TestCreateOnlyKindsExist(t *testing.T) {
 func TestDropCreateOnly(t *testing.T) {
 	k := &descriptor.Kind{Kind: "OrgInvitation", ID: &descriptor.ID{Param: "invitationId"}}
 	body := map[string]any{"username": "a@example.com", "roles": []any{"ORG_MEMBER"}}
-	if err := DropCreateOnly(nil, nil, k, map[string]string{}, body); err != nil || body["username"] == nil {
+	if err := DropCreateOnly(context.TODO(), nil, k, map[string]string{}, body); err != nil || body["username"] == nil {
 		t.Fatalf("create: username dropped: %v %v", body, err)
 	}
-	if err := DropCreateOnly(nil, nil, k, map[string]string{"invitationId": "x"}, body); err != nil || body["username"] != nil || body["roles"] == nil {
+	if err := DropCreateOnly(context.TODO(), nil, k, map[string]string{"invitationId": "x"}, body); err != nil || body["username"] != nil || body["roles"] == nil {
 		t.Fatalf("update: %v %v", body, err)
 	}
 }

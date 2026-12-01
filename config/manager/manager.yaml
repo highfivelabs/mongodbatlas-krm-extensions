@@ -30,6 +30,12 @@ spec:
         image: ko://github.com/highfivelabs/mongodbatlas-krm-extensions/cmd/manager
         args:
         - --leader-elect
+        env:
+        # The Go runtime's soft memory limit: the container's own.
+        - name: GOMEMLIMIT
+          valueFrom:
+            resourceFieldRef:
+              resource: limits.memory
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true

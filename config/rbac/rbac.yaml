@@ -1,7 +1,9 @@
 # Copyright 2026 High Five Labs
 # SPDX-License-Identifier: Apache-2.0
-# The manager reads Connections and their Secrets in every namespace it
-# reconciles; narrow the binding per namespace if that is too broad.
+# The manager reads Connections in every namespace it reconciles, and
+# Secrets only by name, in the namespace of the object that names them
+# (get; create and update for writeSecretRef): it never lists or watches
+# Secrets. Narrow the binding per namespace if that is too broad.
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -155,8 +157,6 @@ rules:
   - secrets
   verbs:
   - get
-  - list
-  - watch
   - create
   - update
 - apiGroups:

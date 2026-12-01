@@ -14,6 +14,10 @@ import (
 var Vendor = &rest.Vendor{
 	Name:           "mongodbatlas",
 	DefaultBaseURL: "https://cloud.mongodb.com",
+	// AllowedHosts: under the "public" endpoint policy (--endpoints),
+	// only these. Atlas and Atlas for Government, and the App Services Admin API
+	// (services.cloud.mongodb.com).
+	AllowedHosts:   []string{"cloud.mongodb.com", "*.cloud.mongodb.com", "cloud.mongodbgov.com", "*.cloud.mongodbgov.com"},
 	CredentialKeys: []string{"clientId", "clientSecret"},
 	// The App Services Admin API (EventTrigger, on a Connection of its own
 	// to https://services.cloud.mongodb.com) signs in with a programmatic
