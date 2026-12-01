@@ -118,7 +118,7 @@ func deleteOrgServiceAccount(ctx context.Context, base *url.URL, creds map[strin
 	if err := atlasAuth(req, creds); err != nil {
 		return err
 	}
-	resp, err := tokenClient.Do(req)
+	resp, err := atlasDo(req)
 	if err != nil {
 		return err
 	}
@@ -153,7 +153,7 @@ func lookupProjectOrgID(ctx context.Context, base *url.URL, creds map[string]str
 	if err := atlasAuth(req, creds); err != nil {
 		return "", err
 	}
-	resp, err := tokenClient.Do(req)
+	resp, err := atlasDo(req)
 	if err != nil {
 		return "", err
 	}
