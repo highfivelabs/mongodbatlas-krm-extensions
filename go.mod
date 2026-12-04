@@ -5,7 +5,7 @@ go 1.27.0
 toolchain go1.27.4
 
 require (
-	github.com/highfivelabs/krm-rest-runtime v0.21.0
+	github.com/highfivelabs/krm-rest-runtime v0.22.0
 	sigs.k8s.io/yaml v1.6.0
 )
 
