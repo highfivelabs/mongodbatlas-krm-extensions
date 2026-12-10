@@ -13,7 +13,7 @@ fields:
       properties:
         db: {type: string}
         collection: {type: string}
-        customShardKey: {type: string, beside the location field Atlas adds to make the compound shard key.}
+        customShardKey: {type: string}
         isCustomShardKeyHashed: {type: boolean}
         isShardKeyUnique: {type: boolean}
   customZoneMappings:
@@ -22,7 +22,7 @@ fields:
       type: object
       required: [location, zone]
       properties:
-        location: {type: string, DE).}
+        location: {type: string}
         zone: {type: string}
 required: [managedNamespaces]
 set:

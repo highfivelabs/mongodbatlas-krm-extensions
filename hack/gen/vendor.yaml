@@ -155,3 +155,12 @@ overrides:
   readFrom:
     /api/atlas/v2/orgs/{orgId}/serviceAccounts/{clientId}/secrets/{secretId}: {path: "/api/atlas/v2/orgs/{orgId}/serviceAccounts/{clientId}", list: secrets, field: id}
     /api/atlas/v2/groups/{groupId}/serviceAccounts/{clientId}/secrets/{secretId}: {path: "/api/atlas/v2/groups/{groupId}/serviceAccounts/{clientId}", list: secrets, field: id}
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  EventTrigger:
+    spec.config.operation_type: 'For AUTHENTICATION triggers: LOGIN, CREATE or DELETE.'
+    spec.config.database: 'For DATABASE triggers: the database watched.'
+    spec.config.collection: 'For DATABASE triggers: the collection watched.'
+    spec.config.schedule: 'For SCHEDULED triggers: a CRON expression.'
