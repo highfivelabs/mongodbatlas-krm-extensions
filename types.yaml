@@ -90,7 +90,7 @@ kinds:
     name: example-name
   serverFields:
     createdAt: '2026-01-15T16:47:49.855000+00:00'
-    createdBy: example-createdBy
+    createdBy: John Doe
     endpoint: ai.mongodb.com
     groupId: 69681d39c9e8cfd375386316
     lastUsedAt: '2026-01-15T16:47:49.855000+00:00'
