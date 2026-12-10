@@ -58,13 +58,11 @@ spec:
                 type: string
                 description: Fills {limitName} in /api/atlas/v2/groups/{groupId}/dataFederation/{tenantName}/limits/{limitName}.
               overrunPolicy:
-                description: Only used for Data Federation limits. Action to take when the usage limit is exceeded. If limit span is set to QUERY, this is ignored because MongoDB Cloud stops the query when it exceeds the usage limit.
                 type: string
                 enum:
                 - BLOCK
                 - BLOCK_AND_KILL
               value:
-                description: Amount to set the limit to.
                 type: integer
               connectionRef:
                 type: object

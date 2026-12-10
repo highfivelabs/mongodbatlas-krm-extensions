@@ -52,20 +52,16 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/atlas/v2/groups/{groupId}/backup/exportBuckets/{exportBucketId}.
               cloudProvider:
-                description: Human-readable label that identifies the cloud provider.
                 type: string
                 enum:
                 - AWS
                 - AZURE
                 - GCP
               bucketName:
-                description: Human-readable label that identifies the AWS S3 Bucket that the role is authorized to export to.
                 type: string
               iamRoleId:
-                description: Unique 24-hexadecimal character string that identifies the Unified AWS Access role ID that MongoDB Cloud uses to access the AWS S3 bucket.
                 type: string
               requirePrivateNetworking:
-                description: Indicates whether to do exports over PrivateLink as opposed to public IPs. Defaults to False.
                 type: boolean
               connectionRef:
                 type: object

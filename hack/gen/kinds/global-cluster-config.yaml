@@ -22,7 +22,7 @@ fields:
       type: object
       required: [location, zone]
       properties:
-        location: {type: string, description: The location code (US-VA, DE).}
+        location: {type: string, DE).}
         zone: {type: string}
 required: [managedNamespaces]
 set:

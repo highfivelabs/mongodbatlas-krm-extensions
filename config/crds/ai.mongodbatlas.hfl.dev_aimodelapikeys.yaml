@@ -52,17 +52,14 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/atlas/v2/groups/{groupId}/aiModelApiKeys/{apiKeyId}.
               cloud:
-                description: Cloud provider scope for this API key. Use "ANY" for a cloud-agnostic scope. Additional cloud values will be supported in future API versions.
                 type: string
                 enum:
                 - ANY
               geography:
-                description: Geography scope for this API key. Use "ANY" for a geography-agnostic scope. Additional geography values will be supported in future API versions.
                 type: string
                 enum:
                 - ANY
               name:
-                description: A name for the new API key that will be created.
                 type: string
               connectionRef:
                 type: object

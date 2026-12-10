@@ -55,73 +55,55 @@ spec:
                 type: string
                 description: Fills {clusterName} in /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/collectionRestoreJobs/{jobId}.
               collectionSuffix:
-                description: Optional suffix applied to restored collection names.
                 nullable: true
                 type: string
               collections:
-                description: List of collections to restore (up to 100 items).
                 type: array
                 items:
-                  description: Source and optional target collection for a restore.
                   type: object
                   properties:
                     sourceNamespace:
-                      description: Collection requested to restore, as `database.collection`.
                       type: string
                     targetNamespace:
-                      description: Requested target collection as `database.collection`; if empty, source namespace is used.
                       type: string
                   required:
                   - sourceNamespace
               databaseSuffix:
-                description: Optional suffix applied to restored database names.
                 nullable: true
                 type: string
               databases:
-                description: List of databases to restore (up to 100 items).
                 type: array
                 items:
-                  description: Source and optional target database for a restore.
                   type: object
                   properties:
                     sourceNamespace:
-                      description: Database name requested to restore.
                       type: string
                     targetNamespace:
-                      description: Requested target database name; if empty, source database name is used.
                       type: string
                   required:
                   - sourceNamespace
               indexStrategy:
-                description: Strategy for restoring indexes (all, none, or all except TTL).
                 type: string
                 enum:
                 - ALL
                 - NONE
                 - ALL_EXCEPT_TTL
               oplogInc:
-                description: Oplog increment for point-in-time restore.
                 nullable: true
                 type: integer
               oplogTs:
-                description: Oplog timestamp (seconds part) for point-in-time restore.
                 nullable: true
                 type: integer
               pointInTimeUtcSeconds:
-                description: Point-in-time restore time in seconds since UNIX epoch.
                 nullable: true
                 type: integer
               snapshotId:
-                description: ID of the snapshot to restore.
                 type: string
               targetClusterName:
-                description: Target cluster name.
                 type: string
               targetGroupId:
-                description: Unique 24-hexadecimal digit string that identifies the target group.
                 type: string
               writeStrategy:
-                description: Strategy for writing data on the target (create as new or overwrite existing). With `OVERWRITE_EXISTING`, any writes to the affected databases or collections during the restore will be lost when the existing namespaces are dropped and replaced. To avoid data loss, stop writes to the affected namespaces before starting the restore.
                 type: string
                 enum:
                 - CREATE_NEW

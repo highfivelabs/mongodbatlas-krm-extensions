@@ -52,43 +52,34 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/atlas/v2/groups/{groupId}/metricIntegrations/{metricIntegrationId}.
               aggregationTemporality:
-                description: The temporality to send to the metric integration.
                 type: string
                 enum:
                 - DELTA
                 - CUMULATIVE
               authType:
-                description: Authentication method the integration uses when exporting metrics to the endpoint. `HEADER` authenticates with the static HTTP headers provided in the `headers` field, which must be set when this value is used. `OAUTH2` acquires a bearer token from an OAuth 2.0 token endpoint using the `oauth` field.
                 type: string
                 enum:
                 - HEADER
                 - OAUTH2
               endpoint:
-                description: OpenTelemetry collector endpoint URL. Must use HTTPS.
                 type: string
               headers:
-                description: HTTP headers for authentication and configuration. Total size limit 2KB. Required when `authType` is `HEADER`.
                 type: array
                 items:
-                  description: HTTP header with name and value.
                   type: object
                   properties:
                     name:
-                      description: Header name.
                       type: string
                     value:
-                      description: Header value.
                       type: string
                   required:
                   - name
                   - value
               integrationType:
-                description: Type of metric integration. Identifies which protocol will be used for the integration. This value cannot be modified after the integration is created.
                 type: string
                 enum:
                 - OTEL
               metricSelection:
-                description: Array of metric categories to export. Determines which types of metrics are sent to the integration.
                 type: array
                 items:
                   type: string
@@ -101,41 +92,31 @@ spec:
                   - SEARCH_METRICS
                   - SHARDING_METRICS
               oauth:
-                description: OAuth 2.0 client credentials configuration. Required when `authType` is `OAUTH2`. Secrets are never returned.
                 type: object
                 properties:
                   clientAuthMethod:
-                    description: How the client authenticates to the token endpoint. `CLIENT_SECRET` sends a shared secret. `PRIVATE_KEY_JWT` signs a client assertion with an Atlas-generated, Atlas-managed key. Register the returned JWKS URL with your identity provider.
                     type: string
                     enum:
                     - CLIENT_SECRET
                     - PRIVATE_KEY_JWT
                   clientId:
-                    description: OAuth 2.0 client identifier registered with the token endpoint.
                     type: string
                   clientSecret:
-                    description: Shared client secret. Required when `clientAuthMethod` is `CLIENT_SECRET`, and rejected for `PRIVATE_KEY_JWT`. Encrypted at rest and never returned.
                     type: string
                   scopes:
-                    description: Optional OAuth 2.0 scopes requested on the token, sent as a space delimited `scope` parameter. Applies to both client authentication methods.
                     type: array
                     items:
                       type: string
                   tokenEndpoint:
-                    description: OAuth 2.0 token endpoint URL. Must use HTTPS.
                     type: string
                   tokenRequestParams:
-                    description: Optional provider-specific parameters added to the token request, for example a resource indicator. Applies to both client authentication methods.
                     type: object
                     additionalProperties:
-                      description: Optional provider-specific parameters added to the token request, for example a resource indicator. Applies to both client authentication methods.
                       type: string
                 required:
                 - clientAuthMethod
-                - clientId
                 - tokenEndpoint
               providerType:
-                description: The provider type for the metric integration. Identifies the third-party service provider.
                 type: string
                 enum:
                 - CUSTOM
@@ -196,6 +177,8 @@ spec:
               message: spec.metricSelection is required (or set it from spec.fieldRefs.metricSelection or spec.secretRefs.metricSelection)
             - rule: has(self.providerType) || (has(self.fieldRefs) && 'providerType' in self.fieldRefs) || (has(self.secretRefs) && 'providerType' in self.secretRefs)
               message: spec.providerType is required (or set it from spec.fieldRefs.providerType or spec.secretRefs.providerType)
+            - rule: "!has(self.oauth) || has(self.oauth.clientId) || (has(self.fieldRefs) && 'oauth.clientId' in self.fieldRefs)"
+              message: spec.oauth.clientId is required (or set it from spec.fieldRefs.oauth.clientId)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

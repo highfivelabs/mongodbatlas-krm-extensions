@@ -55,26 +55,20 @@ spec:
                 type: string
                 description: Fills {tenantName} in /api/atlas/v2/groups/{groupId}/streams/{tenantName}/processor/{processorName}.
               failoverEnabled:
-                description: Flag that enables or disables failover for the stream processor.
                 type: boolean
               name:
-                description: Human-readable name of the stream processor.
                 type: string
               options:
-                description: Optional configuration for the stream processor.
                 type: object
                 properties:
                   autoscaling:
-                    description: Autoscaling configuration for a stream processor.
                     nullable: true
                     type: object
                     properties:
                       enabled:
-                        description: "Flag that indicates whether autoscaling is enabled.\n\n- **Omitted, `null`, or `false`:**\n  - On `CREATE`: a no-op, there is no persisted setting yet to disable or clear.\n  - On `MODIFY` or `:startWith`: omitted preserves the current setting. `null` or `false` disables autoscaling and clears its configuration.\n- **`true`** on `CREATE`, `MODIFY`, or `:startWith`: enables autoscaling."
                         nullable: true
                         type: boolean
                       maxTier:
-                        description: "Tier ceiling for autoscaling (scale-up limit).\n\n- **Omitted:**\n  - On `CREATE`: falls back to the workspace max tier (there is no current bound to preserve).\n  - On `MODIFY` or `:startWith`: the current bound is preserved.\n- **`null`** on `CREATE`, `MODIFY`, or `:startWith`: resets the bound to the workspace max tier.\n- **A tier value** on `CREATE`, `MODIFY`, or `:startWith`: sets the bound to tha"
                         nullable: true
                         type: string
                         enum:
@@ -84,7 +78,6 @@ spec:
                         - SP5
                         - SP2
                       minTier:
-                        description: "Tier floor for autoscaling (scale-down limit).\n\n- **Omitted:**\n  - On `CREATE`: defaults to the lower of the processor `tier` and the workspace default tier (there is no current bound to preserve).\n  - On `MODIFY` or `:startWith`: the current bound is preserved.\n- **`null`** on `CREATE`, `MODIFY`, or `:startWith`: resets the bound to the lower of the processor `tier` and the workspace default tier"
                         nullable: true
                         type: string
                         enum:
@@ -94,20 +87,15 @@ spec:
                         - SP5
                         - SP2
                   dlq:
-                    description: Dead letter queue for the stream processor.
                     type: object
                     properties:
                       coll:
-                        description: Name of the collection to use for the DLQ.
                         type: string
                       connectionName:
-                        description: Name of the connection to write DLQ messages to. Must be an Atlas connection.
                         type: string
                       db:
-                        description: Name of the database to use for the DLQ.
                         type: string
               pipeline:
-                description: Stream aggregation pipeline you want to apply to your streaming data.
                 type: array
                 items:
                   type: object
@@ -115,7 +103,6 @@ spec:
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
               tier:
-                description: Baseline processing tier requested by the user.
                 type: string
                 enum:
                 - SP50

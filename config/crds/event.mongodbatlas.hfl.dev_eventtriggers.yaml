@@ -50,13 +50,11 @@ spec:
             properties:
               groupId:
                 type: string
-                description: The project's ID.
               appId:
                 type: string
               name:
                 type: string
               type:
-                description: What fires it.
                 type: string
                 enum:
                 - DATABASE
@@ -74,17 +72,14 @@ spec:
                     items:
                       type: string
                   operation_type:
-                    description: "AUTHENTICATION: LOGIN, CREATE or DELETE."
                     type: string
                   providers:
                     type: array
                     items:
                       type: string
                   database:
-                    description: "DATABASE: the database watched."
                     type: string
                   collection:
-                    description: "DATABASE: the collection watched."
                     type: string
                   service_id:
                     type: string
@@ -99,7 +94,6 @@ spec:
                   full_document_before_change:
                     type: boolean
                   schedule:
-                    description: "SCHEDULED: a CRON expression."
                     type: string
                   unordered:
                     type: boolean

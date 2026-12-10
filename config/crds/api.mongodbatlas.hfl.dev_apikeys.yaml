@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {orgId} in /api/atlas/v2/orgs/{orgId}/apiKeys/{apiUserId}.
               desc:
-                description: Purpose or explanation provided when someone created this organization API key.
                 type: string
               roles:
-                description: List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this organization.
                 type: array
                 items:
                   nullable: true

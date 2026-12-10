@@ -52,12 +52,10 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/atlas/v2/groups/{groupId}/users/{userId}.
               roles:
-                description: One or more project-level roles to assign the MongoDB Cloud user.
                 type: array
                 items:
                   type: string
               username:
-                description: Email address that represents the username of the MongoDB Cloud user.
                 type: string
               connectionRef:
                 type: object

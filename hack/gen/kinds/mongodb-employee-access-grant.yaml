@@ -2,7 +2,7 @@ terraform: [mongodbatlas_mongodb_employee_access_grant]
 kind: MongodbEmployeeAccessGrant
 shape: upsert
 params:
-  groupId: {type: string, description: The project's ID.}
+  groupId: {type: string}
   clusterName: {type: string}
 fields:
   grantType: {type: string, enum: [CLUSTER_DATABASE_LOGS, CLUSTER_INFRASTRUCTURE, CLUSTER_INFRASTRUCTURE_AND_APP_SERVICES_SYNC_DATA]}

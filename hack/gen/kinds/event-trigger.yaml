@@ -2,27 +2,27 @@ terraform: [mongodbatlas_event_trigger]
 kind: EventTrigger
 shape: crud
 params:
-  groupId: {type: string, description: The project's ID.}
+  groupId: {type: string}
   appId: {type: string}
 fields:
   name: {type: string}
-  type: {type: string, enum: [DATABASE, AUTHENTICATION, SCHEDULED], description: What fires it.}
+  type: {type: string, enum: [DATABASE, AUTHENTICATION, SCHEDULED]}
   function_id: {type: string}
   disabled: {type: boolean}
   config:
     type: object
     properties:
       operation_types: {type: array, items: {type: string}}
-      operation_type: {type: string, description: "AUTHENTICATION: LOGIN, CREATE or DELETE."}
+      operation_type: {type: string}
       providers: {type: array, items: {type: string}}
-      database: {type: string, description: "DATABASE: the database watched."}
-      collection: {type: string, description: "DATABASE: the collection watched."}
+      database: {type: string}
+      collection: {type: string}
       service_id: {type: string}
       match: {type: object, x-kubernetes-preserve-unknown-fields: true}
       project: {type: object, x-kubernetes-preserve-unknown-fields: true}
       full_document: {type: boolean}
       full_document_before_change: {type: boolean}
-      schedule: {type: string, description: "SCHEDULED: a CRON expression."}
+      schedule: {type: string}
       unordered: {type: boolean}
   event_processors:
     type: object
