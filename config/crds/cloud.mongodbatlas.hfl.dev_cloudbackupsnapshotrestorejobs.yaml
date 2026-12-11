@@ -55,29 +55,22 @@ spec:
                 type: string
                 description: Fills {clusterName} in /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/backup/restoreJobs/{restoreJobId}.
               deliveryType:
-                description: Human-readable label that categorizes the restore job to create.
                 type: string
                 enum:
                 - automated
                 - download
                 - pointInTime
               oplogInc:
-                description: "Oplog operation number from which you want to restore this snapshot. This number represents the second part of an Oplog timestamp. The resource returns this parameter when `\"deliveryType\" : \"pointInTime\"` and `oplogTs` exceeds `0`."
                 type: integer
               oplogTs:
-                description: "Date and time from which you want to restore this snapshot. This parameter expresses this timestamp in the number of seconds that have elapsed since the UNIX epoch. This number represents the first part of an Oplog timestamp. The resource returns this parameter when `\"deliveryType\" : \"pointInTime\"` and `oplogTs` exceeds `0`."
                 type: integer
               pointInTimeUTCSeconds:
-                description: "Date and time from which MongoDB Cloud restored this snapshot. This parameter expresses this timestamp in the number of seconds that have elapsed since the UNIX epoch. The resource returns this parameter when `\"deliveryType\" : \"pointInTime\"` and `pointInTimeUTCSeconds` exceeds `0`."
                 type: integer
               snapshotId:
-                description: Unique 24-hexadecimal character string that identifies the snapshot.
                 type: string
               targetClusterName:
-                description: Human-readable label that identifies the target cluster to which the restore job restores the snapshot. The resource returns this parameter when `"deliveryType":` `"automated"`. Required for `automated` and `pointInTime` restore types.
                 type: string
               targetGroupId:
-                description: Unique 24-hexadecimal digit string that identifies the target project for the specified `targetClusterName`. Required for `automated` and `pointInTime` restore types.
                 type: string
               connectionRef:
                 type: object

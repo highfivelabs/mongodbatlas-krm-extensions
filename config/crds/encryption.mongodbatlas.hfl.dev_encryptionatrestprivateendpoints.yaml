@@ -56,7 +56,6 @@ spec:
                 description: Fills {cloudProvider} in /api/atlas/v2/groups/{groupId}/encryptionAtRest/{cloudProvider}/privateEndpoints/{endpointId}.
               regionName:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Cloud provider region in which the Encryption At Rest private endpoint is located.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

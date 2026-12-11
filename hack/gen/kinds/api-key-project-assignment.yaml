@@ -2,7 +2,7 @@ terraform: [mongodbatlas_api_key_project_assignment]
 kind: ApiKeyProjectAssignment
 shape: upsert
 params:
-  groupId: {type: string, description: The project's ID.}
+  groupId: {type: string}
   apiUserId: {type: string}
 fields:
   roles:

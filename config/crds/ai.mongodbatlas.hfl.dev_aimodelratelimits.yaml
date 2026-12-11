@@ -61,10 +61,8 @@ spec:
                 type: string
                 description: Fills {modelGroupName} in /api/atlas/v2/groups/{groupId}/aiModelApiClouds/{cloud}/geographies/{geography}/modelGroupNames/{modelGroupName}/rateLimits.
               requestsPerMinuteLimit:
-                description: The number of requests per minute allowed for this model group. Must be a positive integer. Cannot be more than the organization level limit for this group model.
                 type: integer
               tokensPerMinuteLimit:
-                description: The number of tokens per minute allowed for this model group. Must be a positive integer. Cannot be more than the organization level limit for this group model.
                 type: integer
               connectionRef:
                 type: object

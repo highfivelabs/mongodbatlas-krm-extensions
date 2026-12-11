@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {clusterName} in /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/adaptiveSettings.
               adaptiveSettingsOverrides:
-                description: Map of customer-specified overrides for Adaptive Settings, applied on a best-effort basis. Each supported entry that you specify in this object takes precedence over the corresponding Atlas-managed default. For example, if a setting is enabled by default, you can add an override to disable it for your cluster.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               connectionRef:

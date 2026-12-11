@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {clusterName} in /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/backup/snapshots/{snapshotId}.
               description:
-                description: "Human-readable phrase or sentence that explains the purpose of the snapshot. The resource returns this parameter when `\"status\" : \"onDemand\"`."
                 type: string
               retentionInDays:
-                description: Number of days that MongoDB Cloud should retain the on-demand snapshot. Must be at least **1**.
                 type: integer
               connectionRef:
                 type: object

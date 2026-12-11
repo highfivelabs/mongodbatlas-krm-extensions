@@ -3,7 +3,7 @@ kind: ProjectApiKey
 shape: crud
 params:
   groupId: {type: string}
-  orgId: {type: string, where the key is deleted.}
+  orgId: {type: string}
 fields:
   desc: {type: string}
   roles:
