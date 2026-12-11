@@ -108,6 +108,7 @@ spec:
                 enum:
                 - CREATE_NEW
                 - OVERWRITE_EXISTING
+                description: OVERWRITE_EXISTING drops and replaces the target namespaces, losing writes made during the restore. Stop writes to them first.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

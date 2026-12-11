@@ -164,3 +164,9 @@ describe:
     spec.config.database: 'For DATABASE triggers: the database watched.'
     spec.config.collection: 'For DATABASE triggers: the collection watched.'
     spec.config.schedule: 'For SCHEDULED triggers: a CRON expression.'
+  LogIntegration:
+    spec.type: The service that receives the logs. Fixed after creation.
+  MetricIntegration:
+    spec.integrationType: The protocol used. Fixed after creation.
+  CloudBackupCollectionRestoreJob:
+    spec.writeStrategy: OVERWRITE_EXISTING drops and replaces the target namespaces, losing writes made during the restore. Stop writes to them first.

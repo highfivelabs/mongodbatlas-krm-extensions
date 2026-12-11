@@ -79,6 +79,7 @@ spec:
                 type: string
                 enum:
                 - OTEL
+                description: The protocol used. Fixed after creation.
               metricSelection:
                 type: array
                 items:
