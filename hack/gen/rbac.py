@@ -29,12 +29,13 @@ def format_rule(group, resources, verbs):
 
 
 def writes_secrets(text):
-    """Whether the role's own rules let the manager create and update Secrets."""
+    """Whether the role's own rules let the manager create and update any Secret."""
+    verbs = set()
     for doc in yaml.safe_load_all(text):
         for rule in (doc or {}).get('rules') or []:
-            if '' in rule['apiGroups'] and 'secrets' in rule['resources']:
-                return {'create', 'update'} <= set(rule['verbs'])
-    return False
+            if '' in rule['apiGroups'] and 'secrets' in rule['resources'] and not rule.get('resourceNames'):
+                verbs.update(rule['verbs'])
+    return {'create', 'update'} <= verbs
 
 
 def rules_for_bundle(crd_dir, can_write_secrets):
@@ -51,11 +52,11 @@ def rules_for_bundle(crd_dir, can_write_secrets):
         fields = spec['versions'][0]['schema']['openAPIV3Schema']['properties']['spec']['properties']
         if 'writeSecretRef' in fields and not can_write_secrets:
             # Its create answers keys only once: without the Secret they are
-            # lost. Read only: the manager needs the watch to start, and stops
-            # at the object's finalizer, before it calls the vendor.
-            yield f'# {kind}: read only, as it saves new keys in a Secret, which this role may not write.\n'
-            yield format_rule(group, [plural], ['get', 'list', 'watch'])
-            yield format_rule(group, [plural + '/status'], ['update'])
+            # lost. The manager needs list and watch to start. Without get,
+            # each reconcile is refused at its first read, before any call
+            # to the vendor, whether or not the object has a finalizer.
+            yield f'# {kind}: watched only, as it saves new keys in a Secret, which this role may not write.\n'
+            yield format_rule(group, [plural], ['list', 'watch'])
             continue
         groups[group].add(plural)
     for group, plurals in sorted(groups.items()):
