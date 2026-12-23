@@ -677,6 +677,31 @@ kinds:
     requestDate: '2000-01-01T00:00:00Z'
     state: example-state
   readiness: fake
+- kind: CustomDnsConfigurationClusterAws
+  group: custom.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: customdnsconfigurationclusterawses
+  shape: settings
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/awsCustomDNS
+    headers:
+      Accept: application/vnd.atlas.2023-01-01+json
+  update:
+    method: PATCH
+    path: /api/atlas/v2/groups/{groupId}/awsCustomDNS
+    headers:
+      Accept: application/vnd.atlas.2023-01-01+json
+      Content-Type: application/vnd.atlas.2023-01-01+json
+  params:
+  - name: groupId
+    field: groupid
+  terraform:
+  - mongodbatlas_custom_dns_configuration_cluster_aws
+  sample:
+    groupid: example-groupId
+    enabled: true
+  readiness: fake
 - kind: EncryptionAtRestPrivateEndpoint
   group: encryption.mongodbatlas.hfl.dev
   version: v1alpha1
@@ -2078,6 +2103,373 @@ kinds:
     hostnames: []
     links: []
   readiness: fake
+- kind: CloudBackupPrivateEndpoint
+  group: cloud.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: cloudbackupprivateendpoints
+  shape: crud
+  create:
+    method: POST
+    path: /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints
+    headers:
+      Accept: application/vnd.atlas.2024-11-13+json
+      Content-Type: application/vnd.atlas.2024-11-13+json
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints/{endpointId}
+    headers:
+      Accept: application/vnd.atlas.2024-11-13+json
+  delete:
+    method: DELETE
+    path: /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints/{endpointId}
+    headers:
+      Accept: application/vnd.atlas.2024-11-13+json
+  params:
+  - name: groupId
+    field: groupid
+  - name: cloudProvider
+    field: cloudProvider
+  id:
+    param: endpointId
+    from: id
+  terraform: []
+  sample:
+    groupid: example-groupId
+    cloudProvider: AWS
+    regionName: US_EAST_1
+  serverFields:
+    errorMessage: example-errorMessage
+    privateEndpointConnectionName: example-privateEndpointConnectionName
+    status: INITIATING
+  readiness: fake
+- kind: ClusterAutoEmbeddingInference
+  group: cluster.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: clusterautoembeddinginferences
+  shape: settings
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/autoEmbeddingInference
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  update:
+    method: PATCH
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/autoEmbeddingInference
+    headers:
+      Accept: application/vnd.atlas.preview+json
+      Content-Type: application/vnd.atlas.preview+json
+  params:
+  - name: groupId
+    field: groupid
+  - name: clusterName
+    field: clustername
+  terraform: []
+  sample:
+    groupid: example-groupId
+    clustername: example-clusterName
+    configured:
+      cloud: AWS
+      geography: US
+  serverFields:
+    effective:
+      cloud: ANY
+      geography: ANY
+    mutable: true
+    reason: UNSUPPORTED_QUERY_TIER
+    source: DEFAULT
+  readiness: fake
+- kind: ClusterMongosTopology
+  group: cluster.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: clustermongostopologies
+  shape: crud
+  create:
+    method: POST
+    path: /api/atlas/v2/groups/{groupId}/mongosTopologies
+    headers:
+      Accept: application/vnd.atlas.preview+json
+      Content-Type: application/vnd.atlas.preview+json
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/mongosTopologies/{clusterName}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  update:
+    method: PATCH
+    path: /api/atlas/v2/groups/{groupId}/mongosTopologies/{clusterName}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+      Content-Type: application/vnd.atlas.preview+json
+  delete:
+    method: DELETE
+    path: /api/atlas/v2/groups/{groupId}/mongosTopologies/{clusterName}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  params:
+  - name: groupId
+    field: groupid
+  id:
+    param: clusterName
+    from: clusterName
+  createOnly:
+  - clusterName
+  terraform: []
+  sample:
+    groupid: example-groupId
+    clusterName: example-cluster
+    instanceSize: M30
+    regionPlacements:
+    - providerName: AWS
+      regionName: US_EAST_1
+      nodeCount: 2
+  serverFields:
+    status: PENDING_CLUSTER_CREATION
+  readiness: fake
+- kind: ClusterPrivateEndpointConnectionString
+  group: cluster.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: clusterprivateendpointconnectionstrings
+  shape: crud
+  create:
+    method: POST
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings
+    headers:
+      Accept: application/vnd.atlas.preview+json
+      Content-Type: application/vnd.atlas.preview+json
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings/{connectionStringId}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  update:
+    method: PATCH
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings/{connectionStringId}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+      Content-Type: application/vnd.atlas.preview+json
+  delete:
+    method: DELETE
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings/{connectionStringId}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  params:
+  - name: groupId
+    field: groupid
+  - name: clusterName
+    field: clustername
+  id:
+    param: connectionStringId
+    from: connectionStringId
+  createOnly:
+  - optimizedModeEnabled
+  terraform: []
+  sample:
+    groupid: example-groupId
+    clustername: example-clusterName
+    name: reporting-vpc
+    privateEndpointIds:
+    - vpce-0abc123def4567890
+    optimizedModeEnabled: true
+  serverFields:
+    connectionString: example-connectionString
+    createdAt: '2000-01-01T00:00:00Z'
+    errorMessage: example-errorMessage
+    managementType: SELF_MANAGED
+    slug: ztevkhxb
+    srvConnectionString: example-srvConnectionString
+    status: PENDING
+    updatedAt: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: ClusterQuerySampling
+  group: cluster.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: clusterquerysamplings
+  shape: crud
+  create:
+    method: POST
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/querySampling
+    headers:
+      Accept: application/vnd.atlas.2025-03-12+json
+      Content-Type: application/vnd.atlas.2025-03-12+json
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/querySampling/{namespace}
+    headers:
+      Accept: application/vnd.atlas.2025-03-12+json
+  delete:
+    method: DELETE
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/querySampling/{namespace}
+    headers:
+      Accept: application/vnd.atlas.2025-03-12+json
+  params:
+  - name: groupId
+    field: groupid
+  - name: clusterName
+    field: clustername
+  id:
+    param: namespace
+    from: namespace
+  terraform: []
+  sample:
+    groupid: example-groupId
+    clustername: example-clusterName
+    namespace: sales.orders
+  serverFields:
+    active: true
+    sampledReadsBytes: 1
+    sampledReadsCount: 1
+    sampledWritesBytes: 1
+    sampledWritesCount: 1
+    samplesPerSecond: 1
+    startTime: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: ClusterSqlInterface
+  group: cluster.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: clustersqlinterfaces
+  shape: settings
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/sqlInterface
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  update:
+    method: PATCH
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/sqlInterface
+    headers:
+      Accept: application/vnd.atlas.preview+json
+      Content-Type: application/vnd.atlas.preview+json
+  params:
+  - name: groupId
+    field: groupid
+  - name: clusterName
+    field: clustername
+  terraform: []
+  sample:
+    groupid: example-groupId
+    clustername: example-clusterName
+    status: 'ON'
+  serverFields:
+    supported: false
+    unsupportedReason: UNSUPPORTED_TIER
+  readiness: fake
+- kind: OrgSandboxConfig
+  group: org.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: orgsandboxconfigs
+  shape: crud
+  create:
+    method: POST
+    path: /api/atlas/v2/orgs/{orgId}/sandboxConfig
+    headers:
+      Accept: application/vnd.atlas.preview+json
+      Content-Type: application/vnd.atlas.preview+json
+  read:
+    method: GET
+    path: /api/atlas/v2/orgs/{orgId}/sandboxConfig/{sandboxConfigId}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  update:
+    method: PATCH
+    path: /api/atlas/v2/orgs/{orgId}/sandboxConfig/{sandboxConfigId}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+      Content-Type: application/vnd.atlas.preview+json
+  delete:
+    method: DELETE
+    path: /api/atlas/v2/orgs/{orgId}/sandboxConfig/{sandboxConfigId}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  params:
+  - name: orgId
+    field: orgid
+  id:
+    param: sandboxConfigId
+    from: id
+  terraform: []
+  sample:
+    orgid: example-orgId
+    enabled: true
+    clusterTemplate:
+      provider: AWS
+      region: US_EAST_1
+      tier: M10
+  readiness: fake
+- kind: StandbyLink
+  group: standby.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: standbylinks
+  shape: crud
+  create:
+    method: POST
+    path: /api/atlas/v2/groups/{groupId}/standbyLinks
+    headers:
+      Accept: application/vnd.atlas.preview+json
+      Content-Type: application/vnd.atlas.preview+json
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/standbyLinks/{standbyLinkId}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  delete:
+    method: DELETE
+    path: /api/atlas/v2/groups/{groupId}/standbyLinks/{standbyLinkId}
+    headers:
+      Accept: application/vnd.atlas.preview+json
+  params:
+  - name: groupId
+    field: groupid
+  id:
+    param: standbyLinkId
+    from: standbyLinkId
+  terraform: []
+  sample:
+    groupid: example-groupId
+    activeClusterUniqueId: 507f191e810c19729de860ea
+    standbyClusterUniqueId: 507f191e810c19729de860eb
+  serverFields:
+    errorReason: STANDBY_NOT_EMPTY
+    groupId: 32b6e34b3d91647abb20e7b8
+    status: INITIALIZING
+  readiness: fake
+- kind: StreamWorkspacePrivateEndpoint
+  group: stream.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: streamworkspaceprivateendpoints
+  shape: crud
+  create:
+    method: POST
+    path: /api/atlas/v2/groups/{groupId}/streamsWorkspacePrivateEndpoints
+    headers:
+      Accept: application/vnd.atlas.2025-03-12+json
+      Content-Type: application/vnd.atlas.2025-03-12+json
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/streamsWorkspacePrivateEndpoints/{endpointId}
+    headers:
+      Accept: application/vnd.atlas.2025-03-12+json
+  delete:
+    method: DELETE
+    path: /api/atlas/v2/groups/{groupId}/streamsWorkspacePrivateEndpoints/{endpointId}
+    headers:
+      Accept: application/vnd.atlas.2025-03-12+json
+  params:
+  - name: groupId
+    field: groupid
+  id:
+    param: endpointId
+    from: id
+  terraform: []
+  sample:
+    groupid: example-groupId
+    customerDnsName: vpce-0abc123def4567890-abc123.us-east-1.vpce.amazonaws.com
+    id: vpce-0abc123def4567890
+    region: US_EAST_1
+  serverFields:
+    endpointServiceName: com.amazonaws.vpce.us-east-1.vpce-svc-0123456789abcdef0
+    provider: AWS
+    status: PENDING
+  readiness: fake
 - kind: ApiKeyProjectAssignment
   group: api.mongodbatlas.hfl.dev
   version: v1alpha1
@@ -2129,6 +2521,37 @@ kinds:
     roles:
     - GROUP_READ_ONLY
   readiness: fake
+- kind: ClusterCollStatPinnedNamespaces
+  group: cluster.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: clustercollstatpinnednamespaceses
+  shape: settings
+  read:
+    method: GET
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/collStats/pinned
+    headers:
+      Accept: application/vnd.atlas.2023-11-15+json
+  update:
+    method: PUT
+    path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/collStats/pinned
+    headers:
+      Accept: application/vnd.atlas.2023-11-15+json
+      Content-Type: application/vnd.atlas.2023-11-15+json
+    request:
+      namespaces: "{pinnedNamespaces}"
+  params:
+  - name: groupId
+    field: groupId
+  - name: clusterName
+    field: clusterName
+  terraform: []
+  sample:
+    groupId: 32b6e34b3d91647abb20e7b8
+    clusterName: example-cluster
+    pinnedNamespaces:
+    - app.users
+    - app.orders
+  readiness: fake
 - kind: EventTrigger
   group: event.mongodbatlas.hfl.dev
   version: v1alpha1
@@ -2177,6 +2600,61 @@ kinds:
   serverFields:
     function_name: example-function
     last_modified: 1700000000
+  readiness: fake
+- kind: FederatedSettingsIdentityProvider
+  group: federated.mongodbatlas.hfl.dev
+  version: v1alpha1
+  plural: federatedsettingsidentityproviders
+  shape: crud
+  create:
+    method: POST
+    path: /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders
+    headers:
+      Accept: application/vnd.atlas.2023-11-15+json
+      Content-Type: application/vnd.atlas.2023-11-15+json
+  read:
+    method: GET
+    path: /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders/{id}
+    headers:
+      Accept: application/vnd.atlas.2023-11-15+json
+  update:
+    method: PATCH
+    path: /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders/{id}
+    headers:
+      Accept: application/vnd.atlas.2023-11-15+json
+      Content-Type: application/vnd.atlas.2023-11-15+json
+  delete:
+    method: DELETE
+    path: /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders/{id}
+    headers:
+      Accept: application/vnd.atlas.2023-11-15+json
+  params:
+  - name: federationSettingsId
+    field: federationSettingsId
+  id:
+    param: id
+    from: id
+  createOnly:
+  - idpType
+  - protocol
+  terraform:
+  - mongodbatlas_federated_settings_identity_provider
+  sample:
+    federationSettingsId: 32b6e34b3d91647abb20e7b8
+    protocol: OIDC
+    idpType: WORKFORCE
+    authorizationType: GROUP
+    displayName: example-provider
+    description: Sign-in for staff
+    issuerUri: https://login.example.com
+    audience: api://atlas
+    clientId: example-client-id
+    groupsClaim: groups
+    userClaim: sub
+    requestedScopes:
+    - profile
+    associatedDomains:
+    - example.com
   readiness: fake
 - kind: GlobalClusterConfig
   group: global.mongodbatlas.hfl.dev

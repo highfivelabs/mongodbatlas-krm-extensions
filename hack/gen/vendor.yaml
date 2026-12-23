@@ -22,6 +22,8 @@ versionedMediaTypes: true
 handwritten: {dir: kinds}
 overrides:
   map:
+    # MongoDB's operator has no custom DNS setting: a gap type.
+    mongodbatlas_custom_dns_configuration_cluster_aws: /api/atlas/v2/groups/{groupId}/awsCustomDNS
     mongodbatlas_stream_workspace: /api/atlas/v2/groups/{groupId}/streams/{tenantName}
     mongodbatlas_stream_privatelink_endpoint: /api/atlas/v2/groups/{groupId}/streams/privateLinkConnections/{connectionId}
     mongodbatlas_cloud_backup_snapshot: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/backup/snapshots/{snapshotId}
@@ -48,6 +50,24 @@ overrides:
     mongodbatlas_federated_query_limit: /api/atlas/v2/groups/{groupId}/dataFederation/{tenantName}/limits/{limitName}
     mongodbatlas_service_account_secret: /api/atlas/v2/orgs/{orgId}/serviceAccounts/{clientId}/secrets/{secretId}
     mongodbatlas_project_service_account_secret: /api/atlas/v2/groups/{groupId}/serviceAccounts/{clientId}/secrets/{secretId}
+  # Resources of the API that no Terraform type manages.
+  apiKinds:
+    /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints/{endpointId}: CloudBackupPrivateEndpoint
+    /api/atlas/v2/groups/{groupId}/standbyLinks/{standbyLinkId}: StandbyLink
+    /api/atlas/v2/orgs/{orgId}/sandboxConfig/{sandboxConfigId}: OrgSandboxConfig
+    /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/autoEmbeddingInference: ClusterAutoEmbeddingInference
+    /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/sqlInterface: ClusterSqlInterface
+    /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings/{connectionStringId}: ClusterPrivateEndpointConnectionString
+    /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/querySampling/{namespace}: ClusterQuerySampling
+    /api/atlas/v2/groups/{groupId}/mongosTopologies/{clusterName}: ClusterMongosTopology
+    /api/atlas/v2/groups/{groupId}/streamsWorkspacePrivateEndpoints/{endpointId}: StreamWorkspacePrivateEndpoint
+  # Sample values for fields the API lists as optional.
+  apiSamples:
+    /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints/{endpointId}: {cloudProvider: AWS, regionName: US_EAST_1}
+    /api/atlas/v2/orgs/{orgId}/sandboxConfig/{sandboxConfigId}: {enabled: true, clusterTemplate: {provider: AWS, region: US_EAST_1, tier: M10}}
+    /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/autoEmbeddingInference: {configured: {cloud: AWS, geography: US}}
+    /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings/{connectionStringId}: {privateEndpointIds: [vpce-0abc123def4567890], optimizedModeEnabled: true}
+    /api/atlas/v2/groups/{groupId}/mongosTopologies/{clusterName}: {clusterName: example-cluster, instanceSize: M30, regionPlacements: [{providerName: AWS, regionName: US_EAST_1, nodeCount: 2}]}
   # A project's push-based log export and a cluster's search deployment:
   # singletons POST makes and PATCH updates, on the same path.
   creates:
@@ -139,8 +159,9 @@ overrides:
   createOnly:
     /api/atlas/v2/groups/{groupId}/streams/{tenantName}: [name]
     /api/atlas/v2/groups/{groupId}/streams/{tenantName}/processor/{processorName}: [name]
-  excludePaths:
-  - /api/atlas/v2/groups/{groupId}/streamsWorkspacePrivateEndpoints/{endpointId}
+    # The update's body has no optimizedModeEnabled; a topology's cluster is its ID.
+    /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings/{connectionStringId}: [optimizedModeEnabled]
+    /api/atlas/v2/groups/{groupId}/mongosTopologies/{clusterName}: [clusterName]
   wordSynonyms:
     groups: project
     group: project
@@ -149,6 +170,7 @@ overrides:
     mongodb: ''
     invites: invitation
     invite: invitation
+    configs: ''
     orgs: org
     organization: org
     organizations: org

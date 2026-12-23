@@ -334,3 +334,28 @@ kinds:
   change: {roles: [GROUP_DATA_ACCESS_READ_ONLY]}
 - kind: EventTrigger
   skip: "the App Services Admin API signs in with a programmatic API key (publicKey, privateKey), on a Connection of its own; the live secret holds a service account only, and the run makes no App Services app (with a function or a linked cluster) for a trigger to belong to"
+
+- kind: CustomDnsConfigurationClusterAws
+  skip: "not yet written: a project setting"
+- kind: FederatedSettingsIdentityProvider
+  skip: needs an organization linked to a federation and an OIDC issuer
+- kind: ClusterCollStatPinnedNamespaces
+  skip: needs a cluster in the run's project, which the run does not make
+- kind: ClusterAutoEmbeddingInference
+  skip: needs a cluster in the run's project, which the run does not make; the API is a preview
+- kind: ClusterSqlInterface
+  skip: needs a cluster in the run's project, which the run does not make; the API is a preview
+- kind: ClusterPrivateEndpointConnectionString
+  skip: needs a dedicated cluster with private endpoints; the API is a preview
+- kind: ClusterQuerySampling
+  skip: needs a cluster in the run's project, which the run does not make
+- kind: ClusterMongosTopology
+  skip: needs a sharded dedicated cluster; the API is a preview
+- kind: StandbyLink
+  skip: needs two dedicated clusters; the API is a preview
+- kind: CloudBackupPrivateEndpoint
+  skip: needs Cloud Backup and an AWS account
+- kind: StreamWorkspacePrivateEndpoint
+  skip: needs billed Stream Processing and an AWS VPC endpoint
+- kind: OrgSandboxConfig
+  skip: would change the organization itself; the API is a preview
