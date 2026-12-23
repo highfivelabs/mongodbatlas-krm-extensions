@@ -24,7 +24,6 @@ resources:
 - cluster.mongodbatlas.hfl.dev_clusteroverloadsimulations.yaml
 - cluster.mongodbatlas.hfl.dev_clusterprivateendpointconnectionstrings.yaml
 - cluster.mongodbatlas.hfl.dev_clusterquerysamplings.yaml
-- cluster.mongodbatlas.hfl.dev_clusterrejectedqueryshapes.yaml
 - cluster.mongodbatlas.hfl.dev_clustersqlinterfaces.yaml
 - core.mongodbatlas.hfl.dev_connections.yaml
 - custom.mongodbatlas.hfl.dev_customdnsconfigurationclusterawses.yaml

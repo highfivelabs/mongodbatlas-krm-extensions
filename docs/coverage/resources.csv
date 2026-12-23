@@ -27,7 +27,7 @@ atlas,/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/overloadSimulations/
 atlas,/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings/{connectionStringId},crud,,,ClusterPrivateEndpointConnectionString
 atlas,/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/processArgs,settings,,,
 atlas,/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/querySampling/{namespace},crud,,,ClusterQuerySampling
-atlas,/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/queryShapes/{queryShapeHash},settings,,,ClusterRejectedQueryShape
+atlas,/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/queryShapes/{queryShapeHash},settings,,,
 atlas,/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/deployment,upsert,mongodbatlas_search_deployment,,SearchDeployment
 atlas,/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId},crud,,mongodbatlas_search_index,
 atlas,/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/snapshotSchedule,settings,,,
