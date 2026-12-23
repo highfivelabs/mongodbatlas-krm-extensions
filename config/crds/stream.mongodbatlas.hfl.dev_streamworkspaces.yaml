@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/atlas/v2/groups/{groupId}/streams/{tenantName}.
               dataProcessRegion:
-                description: Information about the cloud provider region in which MongoDB Cloud processes the stream.
                 type: object
                 properties:
                   cloudProvider:
-                    description: Human-readable label that identifies the cloud provider.
                     type: string
                     enum:
                     - AWS
@@ -66,19 +64,15 @@ spec:
                     - SERVERLESS
                   region:
                     x-kubernetes-preserve-unknown-fields: true
-                    description: Name of the cloud provider region hosting Atlas Stream Processing.
                 required:
                 - cloudProvider
                 - region
               failoverRegions:
-                description: List of failover regions configured for the stream workspace.
                 type: array
                 items:
-                  description: Information about the cloud provider region in which MongoDB Cloud processes the stream.
                   type: object
                   properties:
                     cloudProvider:
-                      description: Human-readable label that identifies the cloud provider.
                       type: string
                       enum:
                       - AWS
@@ -88,27 +82,21 @@ spec:
                       - SERVERLESS
                     region:
                       x-kubernetes-preserve-unknown-fields: true
-                      description: Name of the cloud provider region hosting Atlas Stream Processing.
                   required:
                   - cloudProvider
                   - region
               name:
-                description: Label that identifies the stream workspace.
                 type: string
               sampleConnections:
-                description: Sample connections to add to SPI.
                 type: object
                 properties:
                   solar:
-                    description: Flag that indicates whether to add a `sample_stream_solar` connection.
                     type: boolean
               streamConfig:
-                description: Configuration options for an Atlas Stream Processing Workspace.
                 nullable: true
                 type: object
                 properties:
                   maxTierSize:
-                    description: Max tier size for the Stream Workspace. Configures Memory or VCPU allowances.
                     type: string
                     enum:
                     - SP50
@@ -117,7 +105,6 @@ spec:
                     - SP5
                     - SP2
                   tier:
-                    description: Selected tier for the Stream Workspace. Configures Memory or VCPU allowances.
                     type: string
                     enum:
                     - SP50

@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {teamId} in /api/atlas/v2/orgs/{orgId}/teams/{teamId}/users/{userId}.
               id:
-                description: Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user.
                 type: string
               connectionRef:
                 type: object

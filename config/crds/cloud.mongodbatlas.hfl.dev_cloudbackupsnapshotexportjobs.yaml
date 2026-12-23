@@ -55,23 +55,17 @@ spec:
                 type: string
                 description: Fills {clusterName} in /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/backup/exports/{exportId}.
               customData:
-                description: Collection of key-value pairs that represent custom data to add to the metadata file that MongoDB Cloud uploads to the bucket when the export job finishes.
                 type: array
                 items:
-                  description: Collection of key-value pairs that represent custom data to add to the metadata file that MongoDB Cloud uploads to the bucket when the export job finishes.
                   type: object
                   properties:
                     key:
-                      description: Key for the metadata file that MongoDB Cloud uploads to the bucket when the export job finishes.
                       type: string
                     value:
-                      description: Value for the key to include in file that MongoDB Cloud uploads to the bucket when the export job finishes.
                       type: string
               exportBucketId:
-                description: Unique 24-hexadecimal character string that identifies the Export Bucket.
                 type: string
               snapshotId:
-                description: Unique 24-hexadecimal character string that identifies the Cloud Backup Snapshot to export.
                 type: string
               connectionRef:
                 type: object

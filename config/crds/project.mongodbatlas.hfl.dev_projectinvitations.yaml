@@ -52,12 +52,10 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/atlas/v2/groups/{groupId}/invites/{invitationId}.
               roles:
-                description: One or more project level roles to assign to the MongoDB Cloud user.
                 type: array
                 items:
                   type: string
               username:
-                description: Email address of the MongoDB Cloud user invited to the specified project.
                 type: string
               connectionRef:
                 type: object

@@ -52,10 +52,6 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/atlas/v2/groups/{groupId}/privateEndpoint/regionalMode.
               enabled:
-                description: 'Flag that indicates whether someone enabled the regionalized private endpoint setting for the specified project.
-
-
-                  - Set this value to `true` to enable regionalized private endpoints. This allows you to create more than one private endpoint in a cloud provider region. You need to enable this setting to connect to multi-region and global MongoDB Cloud sharded clusters. Enabling regionalized private '
                 type: boolean
               connectionRef:
                 type: object

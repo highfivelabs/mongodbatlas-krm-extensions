@@ -52,20 +52,16 @@ spec:
                 type: string
                 description: Fills {orgId} in /api/atlas/v2/orgs/{orgId}/resourcePolicies/{resourcePolicyId}.
               description:
-                description: Description of the atlas resource policy.
                 nullable: true
                 type: string
               name:
-                description: Human-readable label that describes the atlas resource policy.
                 type: string
               policies:
-                description: List of policies that make up the atlas resource policy.
                 type: array
                 items:
                   type: object
                   properties:
                     body:
-                      description: A string that defines the permissions for the policy. The syntax used is the Cedar Policy language.
                       type: string
                   required:
                   - body

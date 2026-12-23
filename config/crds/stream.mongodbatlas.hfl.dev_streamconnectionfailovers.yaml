@@ -58,115 +58,82 @@ spec:
                 type: string
                 description: Fills {connectionName} in /api/atlas/v2/groups/{groupId}/streams/{tenantName}/connections/{connectionName}/failoverConnections/{failoverConnectionId}.
               name:
-                description: Human-readable label that identifies the stream connection.
                 type: string
               region:
-                description: Connection region.
                 type: string
               type:
-                description: Connection type.
                 type: string
                 enum:
                 - Kafka
                 - Cluster
               clusterGroupId:
-                description: Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting.
                 nullable: true
                 type: string
               clusterName:
-                description: Name of the cluster configured for this connection.
                 type: string
               dbRoleToExecute:
-                description: Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster.
                 type: object
                 properties:
                   role:
-                    description: The name of the role to use. Can be a built in role or a custom role.
                     type: string
                   type:
-                    description: Type of the DB role. Can be either Built In or Custom.
                     type: string
                     enum:
                     - BUILT_IN
                     - CUSTOM
               authentication:
-                description: User credentials required to connect to a Kafka Cluster. Includes the authentication type, as well as the parameters for that authentication mode.
                 type: object
                 properties:
                   aws:
-                    description: AWS configurations for AWS-based connection types.
                     type: object
                     properties:
                       roleArn:
-                        description: Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
                         type: string
                       testBucket:
-                        description: The name of an S3 bucket used to check authorization of the passed-in IAM role ARN. This field applies only to S3 connections and is ignored for all other connection types and configurations.
                         type: string
                   clientId:
-                    description: OIDC client identifier for authentication to the Kafka cluster.
                     type: string
                   clientSecret:
-                    description: OIDC client secret for authentication to the Kafka cluster.
                     type: string
                   mechanism:
-                    description: Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
                     type: string
                   method:
-                    description: SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
                     type: string
                   password:
-                    description: Password of the account to connect to the Kafka cluster.
                     type: string
                   saslOauthbearerExtensions:
-                    description: SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration.
                     type: string
                   scope:
-                    description: OIDC scope parameter defining the access permissions requested.
                     type: string
                   sslCertificate:
-                    description: SSL certificate for client authentication to Kafka.
                     type: string
                   sslKey:
-                    description: SSL key for client authentication to Kafka.
                     type: string
                   sslKeyPassword:
-                    description: Password for the SSL key, if it is password protected.
                     type: string
                   tokenEndpointUrl:
-                    description: OIDC token endpoint URL for obtaining access tokens.
                     type: string
                   username:
-                    description: Username of the account to connect to the Kafka cluster.
                     type: string
               bootstrapServers:
-                description: Comma separated list of server addresses.
                 type: string
               config:
-                description: Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
                 type: object
                 additionalProperties:
-                  description: Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
                   type: string
               networking:
-                description: Networking configuration for Streams connections.
                 type: object
                 properties:
                   access:
-                    description: Information about networking access.
                     type: object
                     properties:
                       connectionId:
-                        description: Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
                         type: string
                       name:
-                        description: Reserved. Will be used by `PRIVATE_LINK` connection type.
                         type: string
                       tgwRouteId:
-                        description: Reserved. Will be used by `TRANSIT_GATEWAY` connection type.
                         type: string
                       type:
-                        description: Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon.
                         type: string
                         enum:
                         - PUBLIC
@@ -174,14 +141,11 @@ spec:
                         - PRIVATE_LINK
                         - TRANSIT_GATEWAY
               security:
-                description: Properties for the secure transport connection to Kafka. For SSL, this can include the trusted certificate to use.
                 type: object
                 properties:
                   brokerPublicCertificate:
-                    description: A trusted, public x509 certificate for connecting to Kafka over SSL.
                     type: string
                   protocol:
-                    description: Describes the transport type. Can be either `SASL_PLAINTEXT`, `SASL_SSL`, or `SSL`.
                     type: string
               connectionRef:
                 type: object
