@@ -15,142 +15,161 @@ kind: ClusterRole
 metadata:
   name: mongodbatlas-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - access.mongodbatlas.hfl.dev
-  - ai.mongodbatlas.hfl.dev
-  - api.mongodbatlas.hfl.dev
-  - cloud.mongodbatlas.hfl.dev
-  - cluster.mongodbatlas.hfl.dev
-  - encryption.mongodbatlas.hfl.dev
-  - log.mongodbatlas.hfl.dev
-  - mcp.mongodbatlas.hfl.dev
-  - metric.mongodbatlas.hfl.dev
-  - online.mongodbatlas.hfl.dev
-  - org.mongodbatlas.hfl.dev
-  - organization.mongodbatlas.hfl.dev
-  - private.mongodbatlas.hfl.dev
-  - project.mongodbatlas.hfl.dev
-  - resource.mongodbatlas.hfl.dev
-  - service.mongodbatlas.hfl.dev
-  - stream.mongodbatlas.hfl.dev
-  resources:
-  - accesslistapikeys
-  - aimodelapikeys
-  - aimodelratelimits
-  - apikeys
-  - cloudbackupsnapshotexportbuckets
-  - cloudbackupsnapshotrestorejobs
-  - cloudbackupsnapshots
-  - clusteradaptivesettingses
-  - clusteroverloadsimulations
-  - encryptionatrestprivateendpoints
-  - logintegrations
-  - mcpconfigs
-  - mcpconfigsecrets
-  - metricintegrations
-  - onlinearchives
-  - organizations
-  - orgdelegationsettingses
-  - orginvitations
-  - orglogintegrations
-  - orgmaintenancesettingses
-  - privateendpointregionalmodes
-  - projectinvitations
-  - projectmcpconfigs
-  - projectmcpconfigsecrets
-  - projectserviceaccounts
-  - resourcepolicies
-  - serviceaccounts
-  - streamconnectionfailovers
-  - streamprivatelinkendpoints
-  - streamprocessors
-  - streamworkspaces
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - accesslistapikeys/status
-  - aimodelapikeys/status
-  - aimodelratelimits/status
-  - apikeys/status
-  - cloudbackupsnapshotexportbuckets/status
-  - cloudbackupsnapshotrestorejobs/status
-  - cloudbackupsnapshots/status
-  - clusteradaptivesettingses/status
-  - clusteroverloadsimulations/status
-  - encryptionatrestprivateendpoints/status
-  - logintegrations/status
-  - mcpconfigs/status
-  - mcpconfigsecrets/status
-  - metricintegrations/status
-  - onlinearchives/status
-  - organizations/status
-  - orgdelegationsettingses/status
-  - orginvitations/status
-  - orglogintegrations/status
-  - orgmaintenancesettingses/status
-  - privateendpointregionalmodes/status
-  - projectinvitations/status
-  - projectmcpconfigs/status
-  - projectmcpconfigsecrets/status
-  - projectserviceaccounts/status
-  - resourcepolicies/status
-  - serviceaccounts/status
-  - streamconnectionfailovers/status
-  - streamprivatelinkendpoints/status
-  - streamprocessors/status
-  - streamworkspaces/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - accesslistapikeys/finalizers
-  - aimodelapikeys/finalizers
-  - aimodelratelimits/finalizers
-  - apikeys/finalizers
-  - cloudbackupsnapshotexportbuckets/finalizers
-  - cloudbackupsnapshotrestorejobs/finalizers
-  - cloudbackupsnapshots/finalizers
-  - clusteradaptivesettingses/finalizers
-  - clusteroverloadsimulations/finalizers
-  - encryptionatrestprivateendpoints/finalizers
-  - logintegrations/finalizers
-  - mcpconfigs/finalizers
-  - mcpconfigsecrets/finalizers
-  - metricintegrations/finalizers
-  - onlinearchives/finalizers
-  - organizations/finalizers
-  - orgdelegationsettingses/finalizers
-  - orginvitations/finalizers
-  - orglogintegrations/finalizers
-  - orgmaintenancesettingses/finalizers
-  - privateendpointregionalmodes/finalizers
-  - projectinvitations/finalizers
-  - projectmcpconfigs/finalizers
-  - projectmcpconfigsecrets/finalizers
-  - projectserviceaccounts/finalizers
-  - resourcepolicies/finalizers
-  - serviceaccounts/finalizers
-  - streamconnectionfailovers/finalizers
-  - streamprivatelinkendpoints/finalizers
-  - streamprocessors/finalizers
-  - streamworkspaces/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - core.mongodbatlas.hfl.dev
-  resources:
-  - connections
-  verbs:
-  - get
-  - list
-  - watch
+# BEGIN generated CRD rules (hack/gen/rbac.py)
+- apiGroups: [core.mongodbatlas.hfl.dev]
+  resources: [connections]
+  verbs: [get]
+- apiGroups: [access.mongodbatlas.hfl.dev]
+  resources: [accesslistapikeys]
+  verbs: [get, list, watch, update]
+- apiGroups: [access.mongodbatlas.hfl.dev]
+  resources: [accesslistapikeys/status]
+  verbs: [update]
+- apiGroups: [ai.mongodbatlas.hfl.dev]
+  resources: [aimodelapikeys, aimodelratelimits]
+  verbs: [get, list, watch, update]
+- apiGroups: [ai.mongodbatlas.hfl.dev]
+  resources: [aimodelapikeys/status, aimodelratelimits/status]
+  verbs: [update]
+- apiGroups: [api.mongodbatlas.hfl.dev]
+  resources: [apikeyprojectassignments, apikeys]
+  verbs: [get, list, watch, update]
+- apiGroups: [api.mongodbatlas.hfl.dev]
+  resources: [apikeyprojectassignments/status, apikeys/status]
+  verbs: [update]
+- apiGroups: [cloud.mongodbatlas.hfl.dev]
+  resources: [cloudbackupcollectionrestorejobs, cloudbackupsnapshotexportbuckets, cloudbackupsnapshotexportjobs, cloudbackupsnapshotrestorejobs, cloudbackupsnapshots, clouduserorgassignments, clouduserprojectassignments, clouduserteamassignments]
+  verbs: [get, list, watch, update]
+- apiGroups: [cloud.mongodbatlas.hfl.dev]
+  resources: [cloudbackupcollectionrestorejobs/status, cloudbackupsnapshotexportbuckets/status, cloudbackupsnapshotexportjobs/status, cloudbackupsnapshotrestorejobs/status, cloudbackupsnapshots/status, clouduserorgassignments/status, clouduserprojectassignments/status, clouduserteamassignments/status]
+  verbs: [update]
+- apiGroups: [cluster.mongodbatlas.hfl.dev]
+  resources: [clusteradaptivesettingses, clusteroutagesimulations, clusteroverloadsimulations]
+  verbs: [get, list, watch, update]
+- apiGroups: [cluster.mongodbatlas.hfl.dev]
+  resources: [clusteradaptivesettingses/status, clusteroutagesimulations/status, clusteroverloadsimulations/status]
+  verbs: [update]
+- apiGroups: [encryption.mongodbatlas.hfl.dev]
+  resources: [encryptionatrestprivateendpoints]
+  verbs: [get, list, watch, update]
+- apiGroups: [encryption.mongodbatlas.hfl.dev]
+  resources: [encryptionatrestprivateendpoints/status]
+  verbs: [update]
+- apiGroups: [event.mongodbatlas.hfl.dev]
+  resources: [eventtriggers]
+  verbs: [get, list, watch, update]
+- apiGroups: [event.mongodbatlas.hfl.dev]
+  resources: [eventtriggers/status]
+  verbs: [update]
+- apiGroups: [federated.mongodbatlas.hfl.dev]
+  resources: [federatedquerylimits]
+  verbs: [get, list, watch, update]
+- apiGroups: [federated.mongodbatlas.hfl.dev]
+  resources: [federatedquerylimits/status]
+  verbs: [update]
+- apiGroups: [global.mongodbatlas.hfl.dev]
+  resources: [globalclusterconfigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [global.mongodbatlas.hfl.dev]
+  resources: [globalclusterconfigs/status]
+  verbs: [update]
+- apiGroups: [ldap.mongodbatlas.hfl.dev]
+  resources: [ldapconfigurations, ldapverifies]
+  verbs: [get, list, watch, update]
+- apiGroups: [ldap.mongodbatlas.hfl.dev]
+  resources: [ldapconfigurations/status, ldapverifies/status]
+  verbs: [update]
+- apiGroups: [log.mongodbatlas.hfl.dev]
+  resources: [logintegrations]
+  verbs: [get, list, watch, update]
+- apiGroups: [log.mongodbatlas.hfl.dev]
+  resources: [logintegrations/status]
+  verbs: [update]
+- apiGroups: [mcp.mongodbatlas.hfl.dev]
+  resources: [mcpconfigs, mcpconfigsecrets]
+  verbs: [get, list, watch, update]
+- apiGroups: [mcp.mongodbatlas.hfl.dev]
+  resources: [mcpconfigs/status, mcpconfigsecrets/status]
+  verbs: [update]
+- apiGroups: [metric.mongodbatlas.hfl.dev]
+  resources: [metricintegrations]
+  verbs: [get, list, watch, update]
+- apiGroups: [metric.mongodbatlas.hfl.dev]
+  resources: [metricintegrations/status]
+  verbs: [update]
+- apiGroups: [mongodb.mongodbatlas.hfl.dev]
+  resources: [mongodbemployeeaccessgrants]
+  verbs: [get, list, watch, update]
+- apiGroups: [mongodb.mongodbatlas.hfl.dev]
+  resources: [mongodbemployeeaccessgrants/status]
+  verbs: [update]
+- apiGroups: [online.mongodbatlas.hfl.dev]
+  resources: [onlinearchives]
+  verbs: [get, list, watch, update]
+- apiGroups: [online.mongodbatlas.hfl.dev]
+  resources: [onlinearchives/status]
+  verbs: [update]
+- apiGroups: [org.mongodbatlas.hfl.dev]
+  resources: [orgdelegationsettingses, orginvitations, orglogintegrations, orgmaintenancesettingses]
+  verbs: [get, list, watch, update]
+- apiGroups: [org.mongodbatlas.hfl.dev]
+  resources: [orgdelegationsettingses/status, orginvitations/status, orglogintegrations/status, orgmaintenancesettingses/status]
+  verbs: [update]
+- apiGroups: [organization.mongodbatlas.hfl.dev]
+  resources: [organizations]
+  verbs: [get, list, watch, update]
+- apiGroups: [organization.mongodbatlas.hfl.dev]
+  resources: [organizations/status]
+  verbs: [update]
+- apiGroups: [private.mongodbatlas.hfl.dev]
+  resources: [privateendpointregionalmodes]
+  verbs: [get, list, watch, update]
+- apiGroups: [private.mongodbatlas.hfl.dev]
+  resources: [privateendpointregionalmodes/status]
+  verbs: [update]
+- apiGroups: [privatelink.mongodbatlas.hfl.dev]
+  resources: [privatelinkendpointservicedatafederationonlinearchives]
+  verbs: [get, list, watch, update]
+- apiGroups: [privatelink.mongodbatlas.hfl.dev]
+  resources: [privatelinkendpointservicedatafederationonlinearchives/status]
+  verbs: [update]
+- apiGroups: [project.mongodbatlas.hfl.dev]
+  resources: [projectapikeys, projectinvitations, projectmcpconfigs, projectmcpconfigsecrets, projectserviceaccountaccesslistentries, projectserviceaccounts, projectserviceaccountsecrets]
+  verbs: [get, list, watch, update]
+- apiGroups: [project.mongodbatlas.hfl.dev]
+  resources: [projectapikeys/status, projectinvitations/status, projectmcpconfigs/status, projectmcpconfigsecrets/status, projectserviceaccountaccesslistentries/status, projectserviceaccounts/status, projectserviceaccountsecrets/status]
+  verbs: [update]
+- apiGroups: [push.mongodbatlas.hfl.dev]
+  resources: [pushbasedlogexports]
+  verbs: [get, list, watch, update]
+- apiGroups: [push.mongodbatlas.hfl.dev]
+  resources: [pushbasedlogexports/status]
+  verbs: [update]
+- apiGroups: [resource.mongodbatlas.hfl.dev]
+  resources: [resourcepolicies]
+  verbs: [get, list, watch, update]
+- apiGroups: [resource.mongodbatlas.hfl.dev]
+  resources: [resourcepolicies/status]
+  verbs: [update]
+- apiGroups: [search.mongodbatlas.hfl.dev]
+  resources: [searchdeployments]
+  verbs: [get, list, watch, update]
+- apiGroups: [search.mongodbatlas.hfl.dev]
+  resources: [searchdeployments/status]
+  verbs: [update]
+- apiGroups: [service.mongodbatlas.hfl.dev]
+  resources: [serviceaccountaccesslistentries, serviceaccountprojectassignments, serviceaccounts, serviceaccountsecrets]
+  verbs: [get, list, watch, update]
+- apiGroups: [service.mongodbatlas.hfl.dev]
+  resources: [serviceaccountaccesslistentries/status, serviceaccountprojectassignments/status, serviceaccounts/status, serviceaccountsecrets/status]
+  verbs: [update]
+- apiGroups: [stream.mongodbatlas.hfl.dev]
+  resources: [streamconnectionfailovers, streamprivatelinkendpoints, streamprocessors, streamworkspaces]
+  verbs: [get, list, watch, update]
+- apiGroups: [stream.mongodbatlas.hfl.dev]
+  resources: [streamconnectionfailovers/status, streamprivatelinkendpoints/status, streamprocessors/status, streamworkspaces/status]
+  verbs: [update]
+# END generated CRD rules
 - apiGroups:
   - ''
   resources:
