@@ -49,14 +49,11 @@ spec:
             type: object
             properties:
               apiKey:
-                description: Organization Service Account that Atlas creates for this organization. If omitted, Atlas doesn't create an organization Service Account for this organization. If specified, this object requires all body parameters. Note that API Keys cannot be specified in the same request.
                 type: object
                 properties:
                   desc:
-                    description: Purpose or explanation provided when someone created this organization API key.
                     type: string
                   roles:
-                    description: List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this organization.
                     type: array
                     items:
                       nullable: true
@@ -73,29 +70,21 @@ spec:
                 - desc
                 - roles
               federationSettingsId:
-                description: Unique 24-hexadecimal digit string that identifies the federation to link the newly created organization to. If specified, the proposed Organization Owner of the new organization must have the Organization Owner role in an organization associated with the federation.
                 type: string
               name:
-                description: Human-readable label that identifies the organization.
                 type: string
               orgOwnerId:
-                description: Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user that you want to assign the Organization Owner role. This user must be a member of the same organization as the calling API key. If you provide `federationSettingsId`,  this user must instead have the Organization Owner role on an organization in the specified federation. This parameter is required only when you authenticate
                 type: string
               serviceAccount:
-                description: Organization Service Account that Atlas creates for this organization. If omitted, Atlas doesn't create an organization Service Account for this organization. If specified, this object requires all body parameters. Note that API Keys cannot be specified in the same request.
                 type: object
                 properties:
                   description:
-                    description: Human readable description for the Service Account.
                     type: string
                   name:
-                    description: Human-readable name for the Service Account. The name is modifiable and does not have to be unique.
                     type: string
                   roles:
-                    description: A list of organization-level roles for the Service Account.
                     type: array
                     items:
-                      description: Organization roles available for Service Accounts.
                       type: string
                       enum:
                       - ORG_MEMBER
@@ -106,18 +95,15 @@ spec:
                       - ORG_GROUP_CREATOR
                       - ORG_OWNER
                   secretExpiresAfterHours:
-                    description: The expiration time of the new Service Account secret, provided in hours. The minimum and maximum allowed expiration times are subject to change and are controlled by the organization's settings. Required unless `withoutInitialSecret` is true.
                     nullable: true
                     type: integer
                   withoutInitialSecret:
-                    description: "If true, creates the Service Account without generating an initial secret. `secretExpiresAfterHours` must not be set when this is true. Defaults to false, which preserves existing behavior: a secret is generated and returned in the response. Use the `CreateOrgServiceAccountSecret` endpoint to add a secret later."
                     type: boolean
                 required:
                 - description
                 - name
                 - roles
               skipDefaultAlertsSettings:
-                description: Disables automatic alert creation. When set to true, no organization level alerts will be created automatically.
                 type: boolean
               connectionRef:
                 type: object

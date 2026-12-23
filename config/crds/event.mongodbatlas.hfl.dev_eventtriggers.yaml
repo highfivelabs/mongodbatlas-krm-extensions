@@ -73,14 +73,17 @@ spec:
                       type: string
                   operation_type:
                     type: string
+                    description: "For AUTHENTICATION triggers: LOGIN, CREATE or DELETE."
                   providers:
                     type: array
                     items:
                       type: string
                   database:
                     type: string
+                    description: "For DATABASE triggers: the database watched."
                   collection:
                     type: string
+                    description: "For DATABASE triggers: the collection watched."
                   service_id:
                     type: string
                   match:
@@ -95,6 +98,7 @@ spec:
                     type: boolean
                   schedule:
                     type: string
+                    description: "For SCHEDULED triggers: a CRON expression."
                   unordered:
                     type: boolean
               event_processors:

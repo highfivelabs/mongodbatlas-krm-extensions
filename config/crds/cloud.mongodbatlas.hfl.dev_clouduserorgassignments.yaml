@@ -52,28 +52,22 @@ spec:
                 type: string
                 description: Fills {orgId} in /api/atlas/v2/orgs/{orgId}/users/{userId}.
               roles:
-                description: Organization and project level roles to assign the MongoDB Cloud user within one organization.
                 type: object
                 properties:
                   groupRoleAssignments:
-                    description: List of project level role assignments to assign the MongoDB Cloud user.
                     type: array
                     items:
                       type: object
                       properties:
                         groupId:
-                          description: Unique 24-hexadecimal digit string that identifies the project to which these roles belong.
                           type: string
                         groupRoles:
-                          description: One or more project-level roles assigned to the MongoDB Cloud user.
                           type: array
                           items:
                             type: string
                   orgRoles:
-                    description: One or more organization level roles to assign the MongoDB Cloud user.
                     type: array
                     items:
-                      description: Organization-level role.
                       type: string
                       enum:
                       - ORG_OWNER
@@ -86,12 +80,10 @@ spec:
                 required:
                 - orgRoles
               teamIds:
-                description: List of unique 24-hexadecimal digit strings that identifies the teams to which this MongoDB Cloud user belongs.
                 type: array
                 items:
                   type: string
               username:
-                description: Email address that represents the username of the MongoDB Cloud user.
                 type: string
               connectionRef:
                 type: object

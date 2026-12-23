@@ -52,24 +52,19 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/atlas/v2/groups/{groupId}/mcpConfigs/{mcpConfigId}.
               ipAccessList:
-                description: List of IP access list entries that define allowed source addresses for this MCP configuration.
                 type: array
                 items:
                   type: object
                   properties:
                     cidrBlock:
-                      description: Range of network addresses in the access list for the Service Account. This parameter requires the range to be expressed in Classless Inter-Domain Routing (CIDR) notation of Internet Protocol version 4 or version 6 addresses. You can set a value for this parameter or `ipAddress`, but not for both in the same request.
                       nullable: true
                       type: string
                     ipAddress:
-                      description: Network address in the access list for the Service Account. This parameter requires the address to be expressed as one Internet Protocol version 4 or version 6 address. You can set a value for this parameter or `cidrBlock`, but not for both in the same request.
                       nullable: true
                       type: string
               mcpConfigName:
-                description: Human-readable name that identifies this MCP configuration.
                 type: string
               roles:
-                description: List of project roles to assign to this MCP configuration.
                 type: array
                 items:
                   type: string

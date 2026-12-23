@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/atlas/v2/groups/{groupId}/pushBasedLogExport.
               bucketName:
-                description: The name of the bucket to which the agent will send the logs to.
                 type: string
               iamRoleId:
-                description: ID of the AWS IAM role that will be used to write to the S3 bucket.
                 type: string
               prefixPath:
-                description: S3 directory in which vector will write to in order to store the logs. An empty string denotes the root directory.
                 type: string
               connectionRef:
                 type: object

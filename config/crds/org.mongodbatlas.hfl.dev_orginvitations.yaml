@@ -52,21 +52,17 @@ spec:
                 type: string
                 description: Fills {orgId} in /api/atlas/v2/orgs/{orgId}/invites/{invitationId}.
               groupRoleAssignments:
-                description: List of projects that the user will be added to when they accept their invitation to the organization.
                 type: array
                 items:
                   type: object
                   properties:
                     groupId:
-                      description: Unique 24-hexadecimal digit string that identifies the project to which these roles belong.
                       type: string
                     roles:
-                      description: One or more project-level roles to assign to the MongoDB Cloud user.
                       type: array
                       items:
                         type: string
               roles:
-                description: One or more organization level roles to assign to the MongoDB Cloud user.
                 type: array
                 items:
                   type: string
@@ -79,13 +75,10 @@ spec:
                   - ORG_STREAM_PROCESSING_ADMIN
                   - ORG_READ_ONLY
               teamIds:
-                description: List of teams to which you want to invite the desired MongoDB Cloud user.
                 type: array
                 items:
-                  description: Unique 24-hexadecimal digit string that identifies the team.
                   type: string
               username:
-                description: Email address that belongs to the desired MongoDB Cloud user.
                 type: string
               connectionRef:
                 type: object

@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {orgId} in /api/atlas/v2/orgs/{orgId}/maintenanceSettings.
               waveAssignmentMode:
-                description: "Mode configured for this organization that determines how maintenance waves are assigned to projects. Possible values are `MANUAL` and `ENV_TAG_MAPPING`. Defaults to `MANUAL` when unset. Set the organization to `ENV_TAG_MAPPING` mode to have Atlas derive the maintenance wave from each project's environment tag. The tag key must be `environment`. The tag value determines the wave: `development` or "
                 type: string
                 enum:
                 - MANUAL
