@@ -5,7 +5,6 @@ resource,tier,category,rationale
 /api/atlas/v2/groups/{groupId}/auditLog,,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasProject auditing).
 /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId},,retired,"The API marks these paths deprecated; search indexes are at search/indexes, which the operator manages."
 /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/processArgs,,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasDeployment processArgs).
-/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/queryShapes/{queryShapeHash},3,planned,"Rejecting a query shape is a setting, but an unrejected shape is not found on read, so the kind needs its own existence rule."
 /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/snapshotSchedule,,retired,"The API marks the Legacy Backup schedule deprecated; a cloud backup schedule is at backup/schedule, which the operator manages."
 /api/atlas/v2/groups/{groupId}/containers/{containerId},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasNetworkContainer).
 /api/atlas/v2/groups/{groupId}/customDBRoles/roles/{roleName},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasCustomRole).

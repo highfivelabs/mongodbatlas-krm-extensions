@@ -5,6 +5,7 @@ package extensions
 
 import (
 	"encoding/csv"
+	"encoding/json"
 	"os"
 	"slices"
 	"testing"
@@ -35,6 +36,30 @@ func TestEveryResourceHasAKindOrAReason(t *testing.T) {
 	}
 	for resource := range reasons {
 		t.Errorf("%s: in priority.csv, but not a resource of the API", resource)
+	}
+}
+
+// The coverage report reads covered; the README's counts come from
+// covered_by_operators. They are one list but for the serverless instance: the
+// report matches by name, and would count the retired serverless private
+// endpoints as the operator's.
+func TestOperatorListsAgree(t *testing.T) {
+	b, err := os.ReadFile("hack/gen/terraform-gaps.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var providers map[string]struct {
+		CoveredByOperators []string `json:"covered_by_operators"`
+		Covered            []string `json:"covered"`
+	}
+	if err := json.Unmarshal(b, &providers); err != nil {
+		t.Fatal(err)
+	}
+	for provider, p := range providers {
+		want := slices.DeleteFunc(p.CoveredByOperators, func(s string) bool { return s == "mongodbatlas_serverless_instance" })
+		if len(want) == 0 || !slices.Equal(p.Covered, want) {
+			t.Errorf("%s: covered and covered_by_operators differ in terraform-gaps.json", provider)
+		}
 	}
 }
 

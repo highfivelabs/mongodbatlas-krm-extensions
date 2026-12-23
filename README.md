@@ -5,18 +5,18 @@ Kubernetes kinds for the MongoDB Atlas configuration that Terraform's
 
 By the numbers: `mongodb/mongodbatlas` is the #37 Terraform provider by downloads
 (102,966,030); version 2.21.0 has 85 resources. Operators cover 30. This
-repository adds **65 kinds**: 55 standing in for the other 55, and 10 for
+repository adds **66 kinds**: 55 standing in for the other 55, and 11 for
 resources of the Atlas API that no Terraform type here manages. Each is listed
 below, with its Terraform equivalent where it has one.
 
-Of the Atlas API's 87 resources, 68 have a kind: 9 counted as the official
-operator's and 59 of this repository's (`docs/coverage`). Each of the other 19
+Of the Atlas API's 87 resources, 69 have a kind: 9 counted as the official
+operator's and 60 of this repository's (`docs/coverage`). Each of the other 18
 has a row in `docs/coverage/priority.csv` saying why; 13 of them are also the
 official operator's, which the generator's name matching cannot count.
 
 **Limits.** Each operation sends the Atlas API version its spec names (Accept: application/vnd.atlas.<date>+json). Authentication is a service account (clientId, clientSecret); API-key digest auth is not supported. `EventTrigger` is the App Services Admin API's: its Connection is one of its own (baseURL `https://services.cloud.mongodb.com`), whose Secret holds a programmatic API key, `publicKey` and `privateKey`, which the manager signs in with (`POST /api/admin/v3.0/auth/providers/mongodb-cloud/login`), as Terraform does.
 
-**Readiness: 17 of 65 kinds live.** Every kind passes create, update, drift
+**Readiness: 17 of 66 kinds live.** Every kind passes create, update, drift
 repair and delete against a fake built from the same descriptors
 (`TestEveryKindOnFake`). Seventeen have also passed against the real Atlas API,
 in a free organization (`hack/live/records.json`; readiness `live` in
@@ -127,7 +127,7 @@ Kinds for resources Atlas marks as preview (`StandbyLink`, `OrgSandboxConfig`,
 `ClusterAutoEmbeddingInference`, `ClusterSqlInterface`,
 `ClusterPrivateEndpointConnectionString` and `ClusterMongosTopology`) send
 `Accept: application/vnd.atlas.preview+json`: Atlas may change or withdraw
-these APIs without notice. The 12 newest kinds have not run against the real
+these APIs without notice. The 13 newest kinds have not run against the real
 API.
 
 - `FederatedSettingsIdentityProvider` creates OIDC providers only, as the API
@@ -141,6 +141,9 @@ API.
 - `CloudBackupPrivateEndpoint`, `StandbyLink`, `ClusterQuerySampling` and
   `StreamWorkspacePrivateEndpoint` have no update in the API: a changed spec
   is reported as drift, so re-create the object to apply it.
+- `ClusterRejectedQueryShape` stops a cluster from running a query shape while
+  the object is there; deleting the object lets it run again. Queries of that
+  shape fail, whichever application sends them.
 - `StreamWorkspacePrivateEndpoint` takes its ID from `spec.id`, your VPC
   endpoint's ID, since Atlas answers the create with no body: set it.
 - `ClusterPrivateEndpointConnectionString` does not update
@@ -211,6 +214,7 @@ and pass `--groups` to the manager.
 | `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterOverloadSimulation` | `mongodbatlas_cluster_overload_simulation` | crud | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/overloadSimulations/{simulationId}` |
 | `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterPrivateEndpointConnectionString` | — | crud | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings/{connectionStringId}` |
 | `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterQuerySampling` | — | crud | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/querySampling/{namespace}` |
+| `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterRejectedQueryShape` | — | upsert | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/queryShapes/{queryShapeHash}` |
 | `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterSqlInterface` | — | settings | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/sqlInterface` |
 | `custom.mongodbatlas.hfl.dev/v1alpha1` `CustomDnsConfigurationClusterAws` | `mongodbatlas_custom_dns_configuration_cluster_aws` | settings | `GET /api/atlas/v2/groups/{groupId}/awsCustomDNS` |
 | `encryption.mongodbatlas.hfl.dev/v1alpha1` `EncryptionAtRestPrivateEndpoint` | `mongodbatlas_encryption_at_rest_private_endpoint` | crud | `GET /api/atlas/v2/groups/{groupId}/encryptionAtRest/{cloudProvider}/privateEndpoints/{endpointId}` |
