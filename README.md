@@ -11,7 +11,7 @@ below, with its Terraform equivalent where it has one.
 
 Of the Atlas API's 87 resources, 68 have a kind: 9 counted as the official
 operator's and 59 of this repository's (`docs/coverage`). Each of the other 19
-has a row in `docs/coverage/priority.csv` saying why; 14 of them are also the
+has a row in `docs/coverage/priority.csv` saying why; 13 of them are also the
 official operator's, which the generator's name matching cannot count.
 
 **Limits.** Each operation sends the Atlas API version its spec names (Accept: application/vnd.atlas.<date>+json). Authentication is a service account (clientId, clientSecret); API-key digest auth is not supported. `EventTrigger` is the App Services Admin API's: its Connection is one of its own (baseURL `https://services.cloud.mongodb.com`), whose Secret holds a programmatic API key, `publicKey` and `privateKey`, which the manager signs in with (`POST /api/admin/v3.0/auth/providers/mongodb-cloud/login`), as Terraform does.
