@@ -1,0 +1,141 @@
+--- a/krmgen.py
++++ b/krmgen.py
+@@ -279,6 +279,10 @@
+             out.update(type="object", properties=props, required=sorted(set(req)))
+             return out
+         alts = s.get("oneOf") or s.get("anyOf")
++        if alts and s.get("properties") and all(isinstance(a, dict) and set(a) == {"required"} for a in alts):
++            # Variants that only say which fields must be set (GitHub's code
++            # quality setup: any one of its fields): the fields are its own.
++            return {k: v for k, v in s.items() if k not in ("oneOf", "anyOf")}
+         if alts and not s.get("properties"):
+             # One schema per variant (Okta's apps by signOnMode): offer the
+             # union of their fields; required only if every variant requires it.
+@@ -1270,6 +1274,20 @@
+     res += adopt_resources(specs, ov.get("adopt") or {}, set(gaps), tuple(ov.get("postUpdates") or ()))
+     res += state_resources(specs, ov.get("states") or {}, set(gaps), res)
+     res += element_resources(specs, ov.get("elements") or {}, set(gaps), tuple(ov.get("postUpdates") or ()), cfg.get("postUpdates", False))
++    api_kinds = ov.get("apiKinds") or {}
++    api_samples = ov.get("apiSamples") or {}
++    if unused := sorted(api_samples.keys() - api_kinds.keys() - {r["item"] for r in res}):
++        sys.exit(f"overrides.apiSamples: no kind at {', '.join(unused)}")
++    matched = {r["item"] for r in res}
++    for item, kind in api_kinds.items():
++        if not re.fullmatch(r"[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]+)*", kind):
++            sys.exit(f"overrides.apiKinds: invalid kind {kind!r}")
++        if item in matched or item in set(ov.get("excludePaths") or []):
++            sys.exit(f"overrides.apiKinds: {item} is matched to Terraform or excluded")
++        resources = [r for r in found if r["item"] == item]
++        if len(resources) != 1:
++            sys.exit(f"overrides.apiKinds: expected one OpenAPI resource at {item}")
++        res.append(dict(resources[0], tf=[], apiKind=kind))
+     states = ov.get("states") or {}
+     states_used = set()
+     create_body_used = set()
+@@ -1362,20 +1380,25 @@
+     updates_used = set()
+     writable_ov = ov.get("writable") or {}
+     writable_used = set()
+-    for r in sorted(res, key=lambda r: r["tf"][0]):
++    for r in sorted(res, key=lambda r: (not r["tf"], r.get("apiKind") or r["tf"][0])):
+         sp = r["spec"]
+-        tf0 = max(r["tf"], key=lambda g: (len(toks(g)), -len(g)))
+-        words = tf0[len(prefix) + 1:].split("_")
+-        kind = camel(words)
+-        named = ((cfg.get("overrides") or {}).get("kindNames") or {}).get(r["item"]) if not (r.get("adopt") or r.get("element")) else None
++        named = r.get("apiKind")
++        if not named and not (r.get("adopt") or r.get("element")):
++            named = (ov.get("kindNames") or {}).get(r["item"])
+         if named:
+-            # One API resource for several Terraform types (Okta's app_oauth, app_saml, ...).
++            # Named API-only kinds and Terraform mappings with an explicit kind name.
+             kind = named
+-            words = [named[0].lower() + re.sub(r"([A-Z])", r"_\1", named[1:]).lower()][0].split("_")
++            words = (named[0].lower() + re.sub(r"([A-Z])", r"_\1", named[1:]).lower()).split("_")
++        else:
++            tf0 = max(r["tf"], key=lambda g: (len(toks(g)), -len(g)))
++            words = tf0[len(prefix) + 1:].split("_")
++            kind = camel(words)
+         area = words[0] if words[0] != "zero" else "zerotrust"
+         group = f"{area}.{suffix}"
+         key = (group, kind)
+         if key in used:
++            if r.get("apiKind"):
++                sys.exit(f"overrides.apiKinds: {kind} in {group} is already a kind")
+             if r.get("adopt") or r.get("element"):
+                 sys.exit(f"overrides.{'adopt' if r.get('adopt') else 'elements'}: {r['tf'][0]}: kind {kind} in {group} is another's")
+             continue
+@@ -2005,6 +2028,10 @@
+         for req in (body.get("required") or []):
+             if req in bprops and req not in sample:
+                 sample[req] = sample_value(sp, req, bprops[req])
++        for field, value in (api_samples.get(item) or {}).items():
++            if field not in bprops:
++                sys.exit(f"overrides.apiSamples: {item} has no body field {field}")
++            sample[field] = value
+         for f, v in ((r.get("adopt") or {}).get("sample") or {}).items():
+             # An adopted object's sample: what it already holds (Okta's
+             # default authorization server is named default).
+@@ -2990,9 +3017,11 @@
+ 
+ def crd(group, kind, plural_, item, r, spec_schema, desc):
+     tfs = ", ".join(r["tf"])
++    terraform_annotation = {"hfl.dev/terraform": tfs} if tfs else {}
++    terraform_description = f" Terraform equivalent: {tfs}." if tfs else ""
+     return {
+         "apiVersion": "apiextensions.k8s.io/v1", "kind": "CustomResourceDefinition",
+-        "metadata": {"name": f"{plural_}.{group}", "annotations": {"hfl.dev/terraform": tfs, "hfl.dev/api-path": item, "hfl.dev/readiness": desc["readiness"]}},
++        "metadata": {"name": f"{plural_}.{group}", "annotations": {**terraform_annotation, "hfl.dev/api-path": item, "hfl.dev/readiness": desc["readiness"]}},
+         "spec": {"group": group, "scope": "Namespaced",
+                  "names": {"kind": kind, "listKind": kind + "List", "plural": plural_, "singular": kind.lower(), "categories": ["hfl", group.split(".")[1]]},
+                  "versions": [{"name": "v1alpha1", "served": True, "storage": True, "subresources": {"status": {}},
+@@ -3002,7 +3031,7 @@
+                                    {"name": "Age", "type": "date", "jsonPath": ".metadata.creationTimestamp"}],
+                                "schema": {"openAPIV3Schema": {
+                                    "type": "object",
+-                                   "description": f"{kind}: {desc['shape']} resource at {item}. Terraform equivalent: {tfs}. Fields keep the API's own names.",
++                                   "description": f"{kind}: {desc['shape']} resource at {item}.{terraform_description} Fields keep the API's own names.",
+                                    "properties": {
+                                        "apiVersion": {"type": "string"}, "kind": {"type": "string"}, "metadata": {"type": "object"},
+                                        "spec": spec_schema,
+@@ -3149,8 +3178,11 @@
+     is_fo = lambda k: f"{k['kind']}.{k['group']}" in fo or f"{k['kind']}." in fo
+     nfo = sum(1 for k in kinds if is_fo(k))
+     tf_cov = sorted({t for k in kinds for t in k["terraform"]})
++    scope = ("including kinds generated from OpenAPI paths without Terraform equivalents"
++             if any(not k["terraform"] for k in kinds)
++             else f"each standing in for Terraform resources {cfg['title']}'s own operators lack")
+     lines = [f"# {cfg['title']} kinds", "", "Code generated by krm-rest-runtime/gen/krmgen.py. DO NOT EDIT.", "",
+-             f"{len(kinds)} kinds, each standing in for Terraform resources {cfg['title']}'s own operators lack. "
++             f"{len(kinds)} kinds, {scope}. "
+              "Readiness `fake`: proven against the fake API built from these descriptors only; not yet run against the real API."
+              + (f" Readiness `live` ({nlive}): passed create, update, drift repair and delete against the real API too (`hack/live/records.json`)."
+                 if (nlive := sum(k["readiness"] == "live" for k in kinds)) else "")
+@@ -3166,7 +3198,8 @@
+             api = f"`{k['read']['path']}`" + (f" GraphQL `{k['read']['graphql']['operation']}`" if k["read"].get("graphql") else "")
+         if k.get("sql"):
+             api = "`SQL: " + " ".join(w for w in (k["sql"].get("create") or sql_set_words(k["sql"])).split()[:4] if re.fullmatch(r"[A-Z][A-Z0-9_]*", w)) + "`"
+-        lines.append(f"| {k['kind']} | `{k['group']}` | {k['shape']} | {api} | {', '.join('`'+t+'`' for t in k['terraform'])} | {'fake only' if is_fo(k) else k['readiness']} |")
++        terraform = ", ".join(f"`{t}`" for t in k["terraform"]) or "—"
++        lines.append(f"| {k['kind']} | `{k['group']}` | {k['shape']} | {api} | {terraform} | {'fake only' if is_fo(k) else k['readiness']} |")
+     if drafts_:
+         lines += ["", f"## Drafts ({len(drafts_)})", "",
+                   "A draft kind is generated for every Terraform gap type no kind covers: its spec from the Terraform provider's "
+--- a/graphqlgen.py
++++ b/graphqlgen.py
+@@ -409,9 +409,13 @@
+         src = ctx["load"](path)
+         tf = src.get("terraform") or []
+         missing = [t for t in tf if t not in gaps]
+-        if not tf or missing:
++        if src.get("apiOnly"):
++            # A resource of the vendor's API that no Terraform type manages.
++            if tf or not src.get("kind") or not src.get("group"):
++                sys.exit(f"{fn}: apiOnly needs kind and group, and no terraform")
++        elif not tf or missing:
+             sys.exit(f"{fn}: terraform must list gap types ({', '.join(missing) or 'none listed'} not in the gap list)")
+-        words = max(tf, key=len)[len(prefix) + 1:].split("_")
++        words = max(tf, key=len, default="")[len(prefix) + 1:].split("_")
+         kind = src.get("kind") or ctx["camel"](words)
+         # group: the API group's first label, where the Terraform type's
+         # first word is not the area (Anthropic's anthropic_beta_agent: the

@@ -4,15 +4,19 @@ Kubernetes kinds for the MongoDB Atlas configuration that Terraform's
 `mongodb/mongodbatlas` provider manages and MongoDB Atlas's operators do not. MongoDB's official Atlas Kubernetes Operator manages projects, deployments, database users, network access, backups, private endpoints, stream processing and more (24 CRDs).
 
 By the numbers: `mongodb/mongodbatlas` is the #37 Terraform provider by downloads
-(102,966,030); version 2.21.0 has 85 resources. Operators
-cover 32. This repository adds **53 kinds** standing in for
-**53 more** of the other 53. Each gap kind is listed below with its
-Terraform equivalent; the 1 it does not cover, and why, is under
-"Not covered".
+(102,966,030); version 2.21.0 has 85 resources. Operators cover 30. This
+repository adds **65 kinds**: 55 standing in for the other 55, and 10 for
+resources of the Atlas API that no Terraform type here manages. Each is listed
+below, with its Terraform equivalent where it has one.
+
+Of the Atlas API's 87 resources, 68 have a kind: 9 counted as the official
+operator's and 59 of this repository's (`docs/coverage`). Each of the other 19
+has a row in `docs/coverage/priority.csv` saying why; 14 of them are also the
+official operator's, which the generator's name matching cannot count.
 
 **Limits.** Each operation sends the Atlas API version its spec names (Accept: application/vnd.atlas.<date>+json). Authentication is a service account (clientId, clientSecret); API-key digest auth is not supported. `EventTrigger` is the App Services Admin API's: its Connection is one of its own (baseURL `https://services.cloud.mongodb.com`), whose Secret holds a programmatic API key, `publicKey` and `privateKey`, which the manager signs in with (`POST /api/admin/v3.0/auth/providers/mongodb-cloud/login`), as Terraform does.
 
-**Readiness: 17 of 53 kinds live.** Every kind passes create, update, drift
+**Readiness: 17 of 65 kinds live.** Every kind passes create, update, drift
 repair and delete against a fake built from the same descriptors
 (`TestEveryKindOnFake`). Seventeen have also passed against the real Atlas API,
 in a free organization (`hack/live/records.json`; readiness `live` in
@@ -83,7 +87,7 @@ Kinds the live run has not reached yet, and what to know about them:
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-Every one of the 53 Terraform gap types has a kind.
+Every one of the 55 Terraform gap types has a kind.
 <!-- END generated: not covered -->
 
 `ProjectApiKey` (`mongodbatlas_project_api_key`) is an organization API
@@ -119,13 +123,38 @@ noticed, as Terraform does not notice it either. Deleting the object
 removes the namespaces and, if it lists any, all mappings. The live run
 skips it: it needs a global (geo-sharded) dedicated cluster.
 
+Kinds for resources Atlas marks as preview (`StandbyLink`, `OrgSandboxConfig`,
+`ClusterAutoEmbeddingInference`, `ClusterSqlInterface`,
+`ClusterPrivateEndpointConnectionString` and `ClusterMongosTopology`) send
+`Accept: application/vnd.atlas.preview+json`: Atlas may change or withdraw
+these APIs without notice. The 12 newest kinds have not run against the real
+API.
+
+- `FederatedSettingsIdentityProvider` creates OIDC providers only, as the API
+  does; a SAML provider is set up in the Atlas UI. `protocol` and `idpType`
+  are fixed at creation. Atlas refuses to delete a provider connected to more
+  than one organization.
+- `CustomDnsConfigurationClusterAws`, `ClusterAutoEmbeddingInference`,
+  `ClusterSqlInterface` and `ClusterCollStatPinnedNamespaces` are settings:
+  deleting the object leaves them as they are. `pinnedNamespaces` is the whole
+  list; one pinned elsewhere is unpinned.
+- `CloudBackupPrivateEndpoint`, `StandbyLink`, `ClusterQuerySampling` and
+  `StreamWorkspacePrivateEndpoint` have no update in the API: a changed spec
+  is reported as drift, so re-create the object to apply it.
+- `StreamWorkspacePrivateEndpoint` takes its ID from `spec.id`, your VPC
+  endpoint's ID, since Atlas answers the create with no body: set it.
+- `ClusterPrivateEndpointConnectionString` does not update
+  `optimizedModeEnabled`, and `ClusterMongosTopology` does not move to another
+  cluster (`clusterName` is its ID).
+
 ## How it works
 
 The kinds are generated, not hand-written. `hack/gen/vendor.yaml` pins
 MongoDB Atlas's OpenAPI spec; [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator finds every resource the API exposes in a create/read/update/delete
 shape, keeps those that stand in for a Terraform resource in the gap list
-(`hack/gen/terraform-gaps.json`), and writes:
+(`hack/gen/terraform-gaps.json`) or are named in `vendor.yaml`'s `apiKinds`
+(or written by hand in `hack/gen/kinds`), and writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
@@ -166,6 +195,7 @@ and pass `--groups` to the manager.
 | `api.mongodbatlas.hfl.dev/v1alpha1` `ApiKey` | `mongodbatlas_api_key` | crud | `GET /api/atlas/v2/orgs/{orgId}/apiKeys/{apiUserId}` |
 | `api.mongodbatlas.hfl.dev/v1alpha1` `ApiKeyProjectAssignment` | `mongodbatlas_api_key_project_assignment` | upsert | `GET /api/atlas/v2/groups/{groupId}/apiKeys` (finds `id`) |
 | `cloud.mongodbatlas.hfl.dev/v1alpha1` `CloudBackupCollectionRestoreJob` | `mongodbatlas_cloud_backup_collection_restore_job` | crud | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/collectionRestoreJobs/{jobId}` |
+| `cloud.mongodbatlas.hfl.dev/v1alpha1` `CloudBackupPrivateEndpoint` | — | crud | `GET /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints/{endpointId}` |
 | `cloud.mongodbatlas.hfl.dev/v1alpha1` `CloudBackupSnapshot` | `mongodbatlas_cloud_backup_snapshot` | crud | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/backup/snapshots/{snapshotId}` |
 | `cloud.mongodbatlas.hfl.dev/v1alpha1` `CloudBackupSnapshotExportBucket` | `mongodbatlas_cloud_backup_snapshot_export_bucket` | crud | `GET /api/atlas/v2/groups/{groupId}/backup/exportBuckets/{exportBucketId}` |
 | `cloud.mongodbatlas.hfl.dev/v1alpha1` `CloudBackupSnapshotExportJob` | `mongodbatlas_cloud_backup_snapshot_export_job` | crud | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/backup/exports/{exportId}` |
@@ -174,11 +204,20 @@ and pass `--groups` to the manager.
 | `cloud.mongodbatlas.hfl.dev/v1alpha1` `CloudUserProjectAssignment` | `mongodbatlas_cloud_user_project_assignment` | crud | `GET /api/atlas/v2/groups/{groupId}/users/{userId}` |
 | `cloud.mongodbatlas.hfl.dev/v1alpha1` `CloudUserTeamAssignment` | `mongodbatlas_cloud_user_team_assignment` | crud | `GET /api/atlas/v2/orgs/{orgId}/teams/{teamId}/users` |
 | `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterAdaptiveSettings` | `mongodbatlas_cluster_adaptive_settings` | settings | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/adaptiveSettings` |
+| `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterAutoEmbeddingInference` | — | settings | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/autoEmbeddingInference` |
+| `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterCollStatPinnedNamespaces` | — | settings | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/collStats/pinned` |
+| `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterMongosTopology` | — | crud | `GET /api/atlas/v2/groups/{groupId}/mongosTopologies/{clusterName}` |
 | `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterOutageSimulation` | `mongodbatlas_cluster_outage_simulation` | upsert | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/outageSimulation` |
 | `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterOverloadSimulation` | `mongodbatlas_cluster_overload_simulation` | crud | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/overloadSimulations/{simulationId}` |
+| `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterPrivateEndpointConnectionString` | — | crud | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/privateEndpointConnectionStrings/{connectionStringId}` |
+| `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterQuerySampling` | — | crud | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/querySampling/{namespace}` |
+| `cluster.mongodbatlas.hfl.dev/v1alpha1` `ClusterSqlInterface` | — | settings | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/sqlInterface` |
+| `custom.mongodbatlas.hfl.dev/v1alpha1` `CustomDnsConfigurationClusterAws` | `mongodbatlas_custom_dns_configuration_cluster_aws` | settings | `GET /api/atlas/v2/groups/{groupId}/awsCustomDNS` |
 | `encryption.mongodbatlas.hfl.dev/v1alpha1` `EncryptionAtRestPrivateEndpoint` | `mongodbatlas_encryption_at_rest_private_endpoint` | crud | `GET /api/atlas/v2/groups/{groupId}/encryptionAtRest/{cloudProvider}/privateEndpoints/{endpointId}` |
 | `event.mongodbatlas.hfl.dev/v1alpha1` `EventTrigger` | `mongodbatlas_event_trigger` | crud | `GET /api/admin/v3.0/groups/{groupId}/apps/{appId}/triggers/{id}` |
 | `federated.mongodbatlas.hfl.dev/v1alpha1` `FederatedQueryLimit` | `mongodbatlas_federated_query_limit` | upsert | `GET /api/atlas/v2/groups/{groupId}/dataFederation/{tenantName}/limits/{limitName}` |
+| `federated.mongodbatlas.hfl.dev/v1alpha1` `FederatedSettingsIdentityProvider` | `mongodbatlas_federated_settings_identity_provider` | crud | `GET /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders/{id}` |
+| `global.mongodbatlas.hfl.dev/v1alpha1` `GlobalClusterConfig` | `mongodbatlas_global_cluster_config` | set | `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/globalWrites` |
 | `ldap.mongodbatlas.hfl.dev/v1alpha1` `LdapConfiguration` | `mongodbatlas_ldap_configuration` | settings | `GET /api/atlas/v2/groups/{groupId}/userSecurity` |
 | `ldap.mongodbatlas.hfl.dev/v1alpha1` `LdapVerify` | `mongodbatlas_ldap_verify` | crud | `GET /api/atlas/v2/groups/{groupId}/userSecurity/ldap/verify/{requestId}` |
 | `log.mongodbatlas.hfl.dev/v1alpha1` `LogIntegration` | `mongodbatlas_log_integration` | crud | `GET /api/atlas/v2/groups/{groupId}/logIntegrations/{id}` |
@@ -191,6 +230,7 @@ and pass `--groups` to the manager.
 | `org.mongodbatlas.hfl.dev/v1alpha1` `OrgInvitation` | `mongodbatlas_org_invitation` | crud | `GET /api/atlas/v2/orgs/{orgId}/invites/{invitationId}` |
 | `org.mongodbatlas.hfl.dev/v1alpha1` `OrgLogIntegration` | `mongodbatlas_org_log_integration` | crud | `GET /api/atlas/v2/orgs/{orgId}/logIntegrations/{logIntegrationId}` |
 | `org.mongodbatlas.hfl.dev/v1alpha1` `OrgMaintenanceSettings` | `mongodbatlas_org_maintenance_settings` | settings | `GET /api/atlas/v2/orgs/{orgId}/maintenanceSettings` |
+| `org.mongodbatlas.hfl.dev/v1alpha1` `OrgSandboxConfig` | — | crud | `GET /api/atlas/v2/orgs/{orgId}/sandboxConfig/{sandboxConfigId}` |
 | `organization.mongodbatlas.hfl.dev/v1alpha1` `Organization` | `mongodbatlas_organization` | crud | `GET /api/atlas/v2/orgs/{orgId}` |
 | `private.mongodbatlas.hfl.dev/v1alpha1` `PrivateEndpointRegionalMode` | `mongodbatlas_private_endpoint_regional_mode` | settings | `GET /api/atlas/v2/groups/{groupId}/privateEndpoint/regionalMode` |
 | `privatelink.mongodbatlas.hfl.dev/v1alpha1` `PrivatelinkEndpointServiceDataFederationOnlineArchive` | `mongodbatlas_privatelink_endpoint_service_data_federation_online_archive` | crud | `GET /api/atlas/v2/groups/{groupId}/privateNetworkSettings/endpointIds/{endpointId}` |
@@ -208,10 +248,12 @@ and pass `--groups` to the manager.
 | `service.mongodbatlas.hfl.dev/v1alpha1` `ServiceAccountAccessListEntry` | `mongodbatlas_service_account_access_list_entry` | crud | `GET /api/atlas/v2/orgs/{orgId}/serviceAccounts/{clientId}/accessList` |
 | `service.mongodbatlas.hfl.dev/v1alpha1` `ServiceAccountProjectAssignment` | `mongodbatlas_service_account_project_assignment` | upsert | `GET /api/atlas/v2/groups/{groupId}/serviceAccounts/{clientId}` |
 | `service.mongodbatlas.hfl.dev/v1alpha1` `ServiceAccountSecret` | `mongodbatlas_service_account_secret` | crud | `GET /api/atlas/v2/orgs/{orgId}/serviceAccounts/{clientId}` |
+| `standby.mongodbatlas.hfl.dev/v1alpha1` `StandbyLink` | — | crud | `GET /api/atlas/v2/groups/{groupId}/standbyLinks/{standbyLinkId}` |
 | `stream.mongodbatlas.hfl.dev/v1alpha1` `StreamConnectionFailover` | `mongodbatlas_stream_connection_failover` | crud | `GET /api/atlas/v2/groups/{groupId}/streams/{tenantName}/connections/{connectionName}/failoverConnections/{failoverConnectionId}` |
 | `stream.mongodbatlas.hfl.dev/v1alpha1` `StreamPrivatelinkEndpoint` | `mongodbatlas_stream_privatelink_endpoint` | crud | `GET /api/atlas/v2/groups/{groupId}/streams/privateLinkConnections/{connectionId}` |
 | `stream.mongodbatlas.hfl.dev/v1alpha1` `StreamProcessor` | `mongodbatlas_stream_processor` | crud | `GET /api/atlas/v2/groups/{groupId}/streams/{tenantName}/processor/{processorName}` |
 | `stream.mongodbatlas.hfl.dev/v1alpha1` `StreamWorkspace` | `mongodbatlas_stream_workspace` | crud | `GET /api/atlas/v2/groups/{groupId}/streams/{tenantName}` |
+| `stream.mongodbatlas.hfl.dev/v1alpha1` `StreamWorkspacePrivateEndpoint` | — | crud | `GET /api/atlas/v2/groups/{groupId}/streamsWorkspacePrivateEndpoints/{endpointId}` |
 
 ## For agents (MCP)
 

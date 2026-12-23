@@ -1,0 +1,20 @@
+resource,tier,category,rationale
+/api/atlas/v2/federationSettings/{federationSettingsId}/connectedOrgConfigs/{orgId}/roleMappings/{id},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasFederatedAuth roleMappings).
+/api/atlas/v2/groups/{groupId}/accessList/{entryValue},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasIPAccessList).
+/api/atlas/v2/groups/{groupId}/alerts/{alertId},,runtime-data,Atlas raises alerts itself; the only write acknowledges one. Their configuration is alertConfigs.
+/api/atlas/v2/groups/{groupId}/auditLog,,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasProject auditing).
+/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId},,retired,"The API marks these paths deprecated; search indexes are at search/indexes, which the operator manages."
+/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/processArgs,,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasDeployment processArgs).
+/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/queryShapes/{queryShapeHash},3,planned,"Rejecting a query shape is a setting, but an unrejected shape is not found on read, so the kind needs its own existence rule."
+/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/snapshotSchedule,,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasBackupSchedule).
+/api/atlas/v2/groups/{groupId}/containers/{containerId},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasNetworkContainer).
+/api/atlas/v2/groups/{groupId}/customDBRoles/roles/{roleName},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasCustomRole).
+/api/atlas/v2/groups/{groupId}/dataFederation/{tenantName},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasDataFederation).
+/api/atlas/v2/groups/{groupId}/integrations/{integrationType},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasThirdPartyIntegration).
+/api/atlas/v2/groups/{groupId}/peers/{peerId},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasNetworkPeering).
+/api/atlas/v2/groups/{groupId}/privateEndpoint/serverless/instance/{instanceName}/endpoint/{endpointId},,retired,"The API marks serverless private endpoints deprecated, with a sunset date that has passed."
+/api/atlas/v2/groups/{groupId}/privateEndpoint/{cloudProvider}/endpointService/{endpointServiceId}/endpoint/{endpointId},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasPrivateEndpoint).
+/api/atlas/v2/groups/{groupId}/privateIpMode,,retired,The API marks peering-only mode deprecated.
+/api/atlas/v2/groups/{groupId}/settings,,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasProject settings).
+/api/atlas/v2/groups/{groupId}/teams/{teamId},,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasProject teams).
+/api/atlas/v2/orgs/{orgId}/settings,,official-operator,MongoDB's Atlas Kubernetes Operator manages it (AtlasOrgSettings).

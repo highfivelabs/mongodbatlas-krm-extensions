@@ -1,0 +1,66 @@
+# An OIDC identity provider of a federation. The spec also lists an older
+# version (2023-01-01) of the read and update, which names a provider by
+# another ID and answers no OIDC fields, and the generator takes it; every
+# call here is version 2023-11-15, which names it by the id the create
+# answers. Atlas creates OIDC providers only: a SAML one is set up in the
+# Atlas UI.
+# Paths and bodies: the pinned OpenAPI spec, operations
+# createFederationSettingIdentityProvider,
+# getFederationSettingIdentityProvider,
+# updateFederationSettingIdentityProvider and
+# deleteFederationSettingIdentityProvider.
+terraform: [mongodbatlas_federated_settings_identity_provider]
+kind: FederatedSettingsIdentityProvider
+shape: crud
+params:
+  federationSettingsId:
+fields:
+  protocol: {type: string, enum: [OIDC]}
+  idpType: {type: string, enum: [WORKFORCE, WORKLOAD]}
+  authorizationType: {type: string, enum: [GROUP, USER]}
+  displayName: {type: string}
+  description: {type: string}
+  issuerUri: {type: string}
+  audience: {type: string}
+  clientId: {type: string}
+  groupsClaim: {type: string}
+  userClaim: {type: string}
+  requestedScopes:
+    type: array
+    items: {type: string}
+  associatedDomains:
+    type: array
+    items: {type: string}
+required: [protocol, idpType, displayName, issuerUri]
+createOnly: [protocol, idpType]
+id: id
+sample:
+  federationSettingsId: 32b6e34b3d91647abb20e7b8
+  protocol: OIDC
+  idpType: WORKFORCE
+  authorizationType: GROUP
+  displayName: example-provider
+  description: Sign-in for staff
+  issuerUri: https://login.example.com
+  audience: api://atlas
+  clientId: example-client-id
+  groupsClaim: groups
+  userClaim: sub
+  requestedScopes: [profile]
+  associatedDomains: [example.com]
+read:
+  method: GET
+  path: /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders/{id}
+  headers: {Accept: application/vnd.atlas.2023-11-15+json}
+create:
+  method: POST
+  path: /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders
+  headers: {Accept: application/vnd.atlas.2023-11-15+json, Content-Type: application/vnd.atlas.2023-11-15+json}
+update:
+  method: PATCH
+  path: /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders/{id}
+  headers: {Accept: application/vnd.atlas.2023-11-15+json, Content-Type: application/vnd.atlas.2023-11-15+json}
+delete:
+  method: DELETE
+  path: /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders/{id}
+  headers: {Accept: application/vnd.atlas.2023-11-15+json}

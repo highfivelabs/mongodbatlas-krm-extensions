@@ -8,6 +8,7 @@ resources:
 - api.mongodbatlas.hfl.dev_apikeyprojectassignments.yaml
 - api.mongodbatlas.hfl.dev_apikeys.yaml
 - cloud.mongodbatlas.hfl.dev_cloudbackupcollectionrestorejobs.yaml
+- cloud.mongodbatlas.hfl.dev_cloudbackupprivateendpoints.yaml
 - cloud.mongodbatlas.hfl.dev_cloudbackupsnapshotexportbuckets.yaml
 - cloud.mongodbatlas.hfl.dev_cloudbackupsnapshotexportjobs.yaml
 - cloud.mongodbatlas.hfl.dev_cloudbackupsnapshotrestorejobs.yaml
@@ -16,12 +17,20 @@ resources:
 - cloud.mongodbatlas.hfl.dev_clouduserprojectassignments.yaml
 - cloud.mongodbatlas.hfl.dev_clouduserteamassignments.yaml
 - cluster.mongodbatlas.hfl.dev_clusteradaptivesettingses.yaml
+- cluster.mongodbatlas.hfl.dev_clusterautoembeddinginferences.yaml
+- cluster.mongodbatlas.hfl.dev_clustercollstatpinnednamespaceses.yaml
+- cluster.mongodbatlas.hfl.dev_clustermongostopologies.yaml
 - cluster.mongodbatlas.hfl.dev_clusteroutagesimulations.yaml
 - cluster.mongodbatlas.hfl.dev_clusteroverloadsimulations.yaml
+- cluster.mongodbatlas.hfl.dev_clusterprivateendpointconnectionstrings.yaml
+- cluster.mongodbatlas.hfl.dev_clusterquerysamplings.yaml
+- cluster.mongodbatlas.hfl.dev_clustersqlinterfaces.yaml
 - core.mongodbatlas.hfl.dev_connections.yaml
+- custom.mongodbatlas.hfl.dev_customdnsconfigurationclusterawses.yaml
 - encryption.mongodbatlas.hfl.dev_encryptionatrestprivateendpoints.yaml
 - event.mongodbatlas.hfl.dev_eventtriggers.yaml
 - federated.mongodbatlas.hfl.dev_federatedquerylimits.yaml
+- federated.mongodbatlas.hfl.dev_federatedsettingsidentityproviders.yaml
 - global.mongodbatlas.hfl.dev_globalclusterconfigs.yaml
 - ldap.mongodbatlas.hfl.dev_ldapconfigurations.yaml
 - ldap.mongodbatlas.hfl.dev_ldapverifies.yaml
@@ -35,6 +44,7 @@ resources:
 - org.mongodbatlas.hfl.dev_orginvitations.yaml
 - org.mongodbatlas.hfl.dev_orglogintegrations.yaml
 - org.mongodbatlas.hfl.dev_orgmaintenancesettingses.yaml
+- org.mongodbatlas.hfl.dev_orgsandboxconfigs.yaml
 - organization.mongodbatlas.hfl.dev_organizations.yaml
 - private.mongodbatlas.hfl.dev_privateendpointregionalmodes.yaml
 - privatelink.mongodbatlas.hfl.dev_privatelinkendpointservicedatafederationonlinearchives.yaml
@@ -52,7 +62,9 @@ resources:
 - service.mongodbatlas.hfl.dev_serviceaccountprojectassignments.yaml
 - service.mongodbatlas.hfl.dev_serviceaccounts.yaml
 - service.mongodbatlas.hfl.dev_serviceaccountsecrets.yaml
+- standby.mongodbatlas.hfl.dev_standbylinks.yaml
 - stream.mongodbatlas.hfl.dev_streamconnectionfailovers.yaml
 - stream.mongodbatlas.hfl.dev_streamprivatelinkendpoints.yaml
 - stream.mongodbatlas.hfl.dev_streamprocessors.yaml
+- stream.mongodbatlas.hfl.dev_streamworkspaceprivateendpoints.yaml
 - stream.mongodbatlas.hfl.dev_streamworkspaces.yaml

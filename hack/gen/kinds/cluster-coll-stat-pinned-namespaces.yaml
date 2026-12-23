@@ -1,0 +1,31 @@
+# The namespaces a cluster collects collection-level latency metrics for. The
+# read answers them as pinnedNamespaces and the write takes them as
+# namespaces, so the generator cannot pair the two.
+# Paths and bodies: the pinned OpenAPI spec, operations
+# listGroupClusterCollStatPinnedNamespaces and
+# pinGroupClusterCollStatPinnedNamespaces.
+apiOnly: true
+kind: ClusterCollStatPinnedNamespaces
+group: cluster
+shape: settings
+params:
+  groupId:
+  clusterName:
+fields:
+  pinnedNamespaces:
+    type: array
+    items: {type: string}
+required: [pinnedNamespaces]
+sample:
+  groupId: 32b6e34b3d91647abb20e7b8
+  clusterName: example-cluster
+  pinnedNamespaces: [app.users, app.orders]
+read:
+  method: GET
+  path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/collStats/pinned
+  headers: {Accept: application/vnd.atlas.2023-11-15+json}
+update:
+  method: PUT
+  path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/collStats/pinned
+  headers: {Accept: application/vnd.atlas.2023-11-15+json, Content-Type: application/vnd.atlas.2023-11-15+json}
+  request: {namespaces: "{pinnedNamespaces}"}
