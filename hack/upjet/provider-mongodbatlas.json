@@ -10,11 +10,11 @@
  },
  "join": "types.yaml terraform",
  "counts": {
-  "ours": 53,
-  "matched": 53,
-  "references": 94,
+  "ours": 55,
+  "matched": 55,
+  "references": 95,
   "referencesOur": 30,
-  "handExamples": 53,
+  "handExamples": 55,
   "notTested": 0
  },
  "entries": [
@@ -1341,6 +1341,64 @@
   },
   {
    "ours": {
+    "kind": "CustomDnsConfigurationClusterAws",
+    "group": "custom.mongodbatlas.hfl.dev"
+   },
+   "facts": {
+    "terraform": "mongodbatlas_custom_dns_configuration_cluster_aws",
+    "group": "mongodbatlas.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "CustomDNSConfigurationClusterAWS",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "custom",
+     "expr": "templated(\"{{ .parameters.project_id }}\")",
+     "at": "config/resources/mongodbatlas.go:347"
+    },
+    "references": [
+     {
+      "field": "project_id",
+      "target": "mongodbatlas_project",
+      "targetKind": "mongodbatlas.crossplane.io/Project",
+      "source": "inferred",
+      "at": "apis/cluster/mongodbatlas/v1alpha1/zz_customdnsconfigurationclusteraws_types.go:54"
+     }
+    ],
+    "examples": [
+     {
+      "id": "mongodbatlas/v1alpha1/customdnsconfigurationclusteraws",
+      "at": "examples-generated/cluster/mongodbatlas/v1alpha1/customdnsconfigurationclusteraws.yaml",
+      "origin": "generated",
+      "fields": [
+       "enabled"
+      ],
+      "refFields": [
+       "project_id"
+      ]
+     },
+     {
+      "id": "mongodbatlas/v1alpha1/customdnsconfigurationclusteraws",
+      "at": "examples/cluster/mongodbatlas/v1alpha1/customdnsconfigurationclusteraws.yaml",
+      "origin": "hand",
+      "fields": [
+       "enabled",
+       "project_id"
+      ],
+      "values": {
+       "enabled": true,
+       "project_id": "${data.mongodbatlas.project_id}"
+      }
+     }
+    ],
+    "renamed": {
+     "kind": "CustomDNSConfigurationClusterAWS",
+     "at": "config/resources/mongodbatlas.go:345"
+    }
+   }
+  },
+  {
+   "ours": {
     "kind": "EncryptionAtRestPrivateEndpoint",
     "group": "encryption.mongodbatlas.hfl.dev"
    },
@@ -1600,6 +1658,77 @@
     "renamed": {
      "kind": "QueryLimit",
      "at": "config/resources/federated.go:47"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "FederatedSettingsIdentityProvider",
+    "group": "federated.mongodbatlas.hfl.dev"
+   },
+   "facts": {
+    "terraform": "mongodbatlas_federated_settings_identity_provider",
+    "group": "federated.mongodbatlas.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "SettingsIdentityProvider",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "custom",
+     "expr": "importJoinedIDAssigned([]string{\"federation_settings_id\", \"okta_idp_id\"}, \"okta_idp_id\")",
+     "at": "config/resources/federated.go:74"
+    },
+    "examples": [
+     {
+      "id": "federated/v1alpha1/settingsidentityprovider",
+      "at": "examples-generated/cluster/federated/v1alpha1/settingsidentityprovider.yaml",
+      "origin": "generated",
+      "fields": [
+       "associated_domains",
+       "federation_settings_id",
+       "issuer_uri",
+       "name",
+       "request_binding",
+       "response_signature_algorithm",
+       "sso_debug_enabled",
+       "sso_url",
+       "status"
+      ]
+     },
+     {
+      "id": "federated/v1alpha1/settingsidentityprovider",
+      "at": "examples/cluster/federated/v1alpha1/settingsidentityprovider.yaml",
+      "origin": "hand",
+      "manualIntervention": "SAML identity providers can only be imported, not created.",
+      "fields": [
+       "associated_domains",
+       "federation_settings_id",
+       "issuer_uri",
+       "name",
+       "request_binding",
+       "response_signature_algorithm",
+       "sso_debug_enabled",
+       "sso_url",
+       "status"
+      ],
+      "values": {
+       "associated_domains": [
+        "example.com"
+       ],
+       "federation_settings_id": "${data.mongodbatlas.federation_settings_id}",
+       "issuer_uri": "http://www.okta.com/exk17q7f7f7f7fp50h8",
+       "name": "mongodb_federation_test",
+       "request_binding": "HTTP-POST",
+       "response_signature_algorithm": "SHA-256",
+       "sso_debug_enabled": true,
+       "sso_url": "https://mysso.oktapreview.com/app/mysso_terraformtestsso/exk17q7f7f7f7f50h8/sso/saml",
+       "status": "ACTIVE"
+      }
+     }
+    ],
+    "renamed": {
+     "kind": "SettingsIdentityProvider",
+     "at": "config/resources/federated.go:73"
     }
    }
   },
