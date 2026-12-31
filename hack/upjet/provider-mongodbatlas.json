@@ -3,9 +3,9 @@
  "generatedBy": "factory upjet sync (upjet/README.md in highfivelabs/factory)",
  "provider": {
   "repo": "crossplane-contrib/provider-mongodbatlas",
-  "tag": "v1.7.0",
-  "commit": "de3fa26c4601980ec2c28bb47fa7f38e0f2f4bf9",
-  "commitDate": "2026-11-20T17:37:20Z",
+  "tag": "v1.7.1",
+  "commit": "4f5967ec9f5871ef13e9773b34d107e88f855b73",
+  "commitDate": "2026-12-29T15:38:48Z",
   "licence": "Apache-2.0"
  },
  "join": "types.yaml terraform",
@@ -33,7 +33,7 @@
     "externalName": {
      "style": "custom",
      "expr": "accessListImportJoinedID([]string{refs.OrgID, refs.APIKeyID})",
-     "at": "config/resources/mongodbatlas.go:516"
+     "at": "config/resources/mongodbatlas.go:519"
     },
     "references": [
      {
@@ -54,7 +54,7 @@
     "lateInitIgnored": [
      {
       "field": "ip_address",
-      "at": "config/resources/mongodbatlas.go:517"
+      "at": "config/resources/mongodbatlas.go:520"
      }
     ],
     "examples": [
@@ -92,7 +92,7 @@
     ],
     "renamed": {
      "kind": "AccessListAPIKey",
-     "at": "config/resources/mongodbatlas.go:514"
+     "at": "config/resources/mongodbatlas.go:517"
     }
    },
    "targetsOurs": {
@@ -2190,7 +2190,7 @@
     "externalName": {
      "style": "custom",
      "expr": "computedKeyID(\"secret_id\")",
-     "at": "config/resources/mongodbatlas.go:450"
+     "at": "config/resources/mongodbatlas.go:453"
     },
     "references": [
      {
@@ -2247,7 +2247,7 @@
     ],
     "renamed": {
      "kind": "MCPConfigSecret",
-     "at": "config/resources/mongodbatlas.go:448"
+     "at": "config/resources/mongodbatlas.go:451"
     }
    },
    "targetsOurs": {
@@ -2437,7 +2437,7 @@
     "externalName": {
      "style": "custom",
      "expr": "importJoinedIDAssigned([]string{refs.ProjectID, refs.ClusterName, \"archive_id\"}, \"archive_id\")",
-     "at": "config/resources/mongodbatlas.go:492"
+     "at": "config/resources/mongodbatlas.go:495"
     },
     "references": [
      {
@@ -2556,7 +2556,7 @@
     ],
     "renamed": {
      "kind": "OnlineArchive",
-     "at": "config/resources/mongodbatlas.go:490"
+     "at": "config/resources/mongodbatlas.go:493"
     }
    }
   },
@@ -3060,7 +3060,7 @@
     "externalName": {
      "style": "custom",
      "expr": "importJoinedIDAssigned([]string{refs.APIKeyID}, refs.APIKeyID)",
-     "at": "config/resources/mongodbatlas.go:505"
+     "at": "config/resources/mongodbatlas.go:508"
     },
     "references": [
      {
@@ -3068,7 +3068,7 @@
       "target": "mongodbatlas_project",
       "targetKind": "mongodbatlas.crossplane.io/Project",
       "source": "both",
-      "at": "config/resources/mongodbatlas.go:506"
+      "at": "config/resources/mongodbatlas.go:509"
      }
     ],
     "examples": [
@@ -3253,7 +3253,7 @@
     "externalName": {
      "style": "custom",
      "expr": "computedKeyID(\"secret_id\")",
-     "at": "config/resources/project.go:110"
+     "at": "config/resources/project.go:113"
     },
     "references": [
      {
@@ -3310,7 +3310,7 @@
     ],
     "renamed": {
      "kind": "MCPConfigSecret",
-     "at": "config/resources/project.go:109"
+     "at": "config/resources/project.go:112"
     }
    },
    "targetsOurs": {
@@ -3382,7 +3382,7 @@
     ],
     "renamed": {
      "kind": "ServiceAccount",
-     "at": "config/resources/project.go:125"
+     "at": "config/resources/project.go:128"
     }
    }
   },
@@ -3474,6 +3474,11 @@
     "kind": "ServiceAccountSecret",
     "tested": true,
     "generated": true,
+    "externalName": {
+     "style": "custom",
+     "expr": "computedKeyID(\"secret_id\")",
+     "at": "config/resources/project.go:89"
+    },
     "references": [
      {
       "field": "client_id",
@@ -3553,7 +3558,7 @@
     "externalName": {
      "style": "custom",
      "expr": "templated(\"{{ .parameters.project_id }}\")",
-     "at": "config/resources/mongodbatlas.go:466"
+     "at": "config/resources/mongodbatlas.go:469"
     },
     "references": [
      {
@@ -3616,7 +3621,7 @@
     ],
     "renamed": {
      "kind": "PushBasedLogExport",
-     "at": "config/resources/mongodbatlas.go:464"
+     "at": "config/resources/mongodbatlas.go:467"
     }
    }
   },
@@ -3635,7 +3640,7 @@
     "externalName": {
      "style": "custom",
      "expr": "providerAssignedID()",
-     "at": "config/resources/mongodbatlas.go:481"
+     "at": "config/resources/mongodbatlas.go:484"
     },
     "references": [
      {
@@ -3686,7 +3691,7 @@
     ],
     "renamed": {
      "kind": "ResourcePolicy",
-     "at": "config/resources/mongodbatlas.go:479"
+     "at": "config/resources/mongodbatlas.go:482"
     }
    },
    "targetsOurs": {
@@ -3884,7 +3889,7 @@
     "lateInitIgnored": [
      {
       "field": "ip_address",
-      "at": "config/resources/mongodbatlas.go:414"
+      "at": "config/resources/mongodbatlas.go:417"
      }
     ],
     "examples": [
@@ -3925,7 +3930,7 @@
     ],
     "renamed": {
      "kind": "ServiceAccountAccessListEntry",
-     "at": "config/resources/mongodbatlas.go:412"
+     "at": "config/resources/mongodbatlas.go:415"
     }
    },
    "targetsOurs": {
@@ -4032,6 +4037,11 @@
     "kind": "ServiceAccountSecret",
     "tested": true,
     "generated": true,
+    "externalName": {
+     "style": "custom",
+     "expr": "computedKeyID(\"secret_id\")",
+     "at": "config/resources/mongodbatlas.go:410"
+    },
     "references": [
      {
       "field": "client_id",
