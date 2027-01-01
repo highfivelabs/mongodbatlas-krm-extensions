@@ -17,7 +17,7 @@ Terraform's documentation, only the field paths are kept.
 
 | File | Provider | Release | Commit | Licence |
 | --- | --- | --- | --- | --- |
-| [`provider-mongodbatlas.json`](provider-mongodbatlas.json) | [crossplane-contrib/provider-mongodbatlas](https://github.com/crossplane-contrib/provider-mongodbatlas) | v1.7.0 | `de3fa26c4601` | Apache-2.0 |
+| [`provider-mongodbatlas.json`](provider-mongodbatlas.json) | [crossplane-contrib/provider-mongodbatlas](https://github.com/crossplane-contrib/provider-mongodbatlas) | v1.7.1 | `4f5967ec9f58` | Apache-2.0 |
 
 Each provider is its authors' work, licensed under the licence named
 above; the facts here are derived from its source at the commit named.
