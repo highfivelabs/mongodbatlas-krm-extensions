@@ -6,5 +6,5 @@
 
 <!--
 The `ci` check runs hack/ci.sh on this pull request. Note anything it does not
-cover, such as a live run (a maintainer starts one with /ok-to-test-live).
+cover, such as a live run (a maintainer starts one, outside GitHub).
 -->
